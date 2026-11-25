@@ -1,0 +1,3 @@
+date,exp,model,imgsz,batch,epochs,seed,data_version,device,map50,map50_95
+2026-11-25,exp_20261125_yolov8s_640_s0,yolov8s,640,8,30,0,v1,0,0.5749,0.3383
+2026-11-25,exp_20261125_yolov8s_640_e100_s0,yolov8s,640,8,100,0,v1,0,0.5798,0.3451
