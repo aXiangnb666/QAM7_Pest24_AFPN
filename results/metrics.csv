@@ -1,3 +1,13 @@
 date,exp,model,imgsz,batch,epochs,seed,data_version,device,map50,map50_95
 2026-11-25,exp_20261125_yolov8s_640_s0,yolov8s,640,8,30,0,v1,0,0.5749,0.3383
 2026-11-25,exp_20261125_yolov8s_640_e100_s0,yolov8s,640,8,100,0,v1,0,0.5798,0.3451
+2026-11-26,exp_100e_afpn,yolov8s_afpn,640,8,100,0,v1,0,0.4553,0.2632
+2026-11-26,exp_100e_afpn_v2,yolov8s_afpn,640,8,100,0,v1,0,0.486,0.2799
+2026-11-26,exp_100e_randneck,yolov8s_randneck,640,8,100,0,v1,0,0.5336,0.3089
+2026-11-27,exp_100e_p2,yolov8s_p2,640,8,100,0,v1,0,0.5247,0.3104
+2026-11-27,exp_100e_afpn_div2,yolov8s_afpn,640,8,100,0,v1,0,0.5151,0.3033
+2026-11-28,exp_300e_v2_baseline,yolov8s_v2,640,8,300,0,v2,0,0.681,0.4253
+2026-11-29,exp_300e_v2_afpn,yolov8s_afpn,640,8,300,0,v2,0,0.6055,0.3628
+2026-11-30,exp_300e_v2_bifpn,yolov8s_bifpn,640,8,300,0,v2,0,0.6007,0.358
+2026-12-01,exp_300e_v2_randneck,yolov8s_randneck,640,8,300,0,v2,0,0.6261,0.3737
+2026-12-05,exp_300e_v2_baseline_bs32,yolov8s_v2,640,8,300,0,v2,0,0.6849,0.4323
