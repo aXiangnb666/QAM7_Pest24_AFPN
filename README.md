@@ -80,13 +80,19 @@ Size-bucketed AP on val (pycocotools COCOeval, IoU 0.5:0.95; small < 32²):
   a recall gain (0.660 → 0.716).
 - **Upscaling** raises test mAP50 monotonically (0.7051 → 0.7207 → 0.7294), and the 1280
   run recovers precision (0.7118). The batch control shows that physical batch 16 → 8 at
-  960 costs 0.83 pt, so the clean upscaling gain 960 → 1280 at batch 8 is **+1.70 pt**,
-  not the naive +0.87 pt.
+  960 costs 0.83 pt, so the clean upscaling gain 960 → 1280 at batch 8 is **+1.70 pt**
+  on test, not the naive +0.87 pt. On val the 960 → 1280 step at batch 8 is only
+  +0.64 pt and val mAP50 is flat between 960-b16 and 1280-b8, so the gain is stated as
+  "more pronounced on the test split", not "consistent across splits".
+- The batch effect (measured at 960) and the resolution effect (measured at batch 8) are
+  point estimates at one setting each; an interaction is possible and 1280 at batch 16
+  does not fit in 24 GB.
 - Small AP stops improving after 960 and small AR drops at 1280. Overall candidate:
   P2-1280-b8; small-object-recall candidate: P2-960-b16.
-- Val mAP50 is flat between 960 and 1280; only test and val mAP50-95 keep rising.
 - Single seed; differences below ≈ 1 pt are not claimed as stable. Eight-character tiger
   (≈ 99 train instances) and Nematode trench (≈ 100) swing by 12–14 pt across configs.
+  All four models were inspected on test during selection, so test is not a strictly
+  untouched split; further selection should rely on val.
 
 ## Weight-transfer pitfall (why three P2 runs were discarded)
 

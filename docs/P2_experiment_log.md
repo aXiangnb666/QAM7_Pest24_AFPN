@@ -60,11 +60,15 @@ model, stride asserted equal to `[4, 8, 16, 32]`):
   Detect cv2 42, DFL 1, matching BN counters 6);
 - 30 tensors shape-mismatched (cv3 mid-layers: c3 changes 128 → 64 with P2 and nc=24),
   6 final classification layers (nc 80 → 24), 82 new P2 tensors (random by design);
-- **90.76 % of trainable parameters** (9,659,504 / 10,643,216); the 88.74 % printed in
-  the training log uses the nc=80 pre-migration model as denominator and must not be
-  mixed with this figure;
+- **90.76 % of trainable parameters** (9,659,504 / 10,643,216, nc=24 trainer model);
+  the 88.74 % printed in the training log uses the nc=80 pre-migration model
+  (10,905,718 state_dict elements) as denominator and must not be mixed with this
+  figure. For the same reason, the summary CSV's 10.87 M parameter count refers to the
+  pre-migration model; the trained model has 10.643 M parameters.
 - `Transferred 429/437 items` in the log is a key+shape count including BN buffers, not
   429 semantically correct tensors.
+- The optimizer actually used is MuSGD (lr 0.01, momentum 0.9); `args.yaml` records the
+  requested `momentum=0.937`, which the `auto` optimizer ignores.
 
 Evidence that transfer reached training: log shows `Transferred 429/437` and initial box
 loss drops from ~4.3 (random) to 1.7–2.5.
@@ -129,12 +133,22 @@ reporting channels separate.
 - P2 at 800: overall mAP flat (+0.09 pt), three hard classes +46 % to +50 %, small AP
   +4.1 %, medium −1.3 %. Gain is recall-driven (R +5.6 pt, P −13.4 pt).
 - Upscaling 800 → 960 → 1280: test mAP50 rises 0.7051 → 0.7207 → 0.7294; after removing
-  the batch confound the 960 → 1280 step is +1.70 pt. Precision recovers at 1280
-  (0.7118) while recall stays ~0.72.
-- Small AP stops improving after 960 (0.3192 at both), and small AR drops at 1280.
-  Overall candidate: 1280-b8. Small-object recall candidate: 960-b16.
+  the batch confound the 960 → 1280 step is +1.70 pt on test, but only +0.64 pt on val
+  (and val mAP50 is flat between 960-b16 and 1280-b8). The claim is therefore "under the
+  batch-8 configuration, 960 → 1280 improves test detection performance, with the gain
+  more pronounced on the test split", not "consistently across splits". Precision
+  recovers at 1280 (0.7118) while recall stays ~0.72.
+- The two effects are measured at one setting each (batch effect at 960, resolution
+  effect at batch 8); they are not assumed constant across imgsz (an interaction is
+  possible and 1280 at batch 16 does not fit in 24 GB).
+- Small AP stops improving after 960 (0.3192 at both), and small AR drops at 1280
+  (0.5951 → 0.5542). Small AR is an aggregate: it does not mean every class loses small
+  objects; a per-class size breakdown would be needed to locate the cause.
+- Overall candidate: 1280-b8. Small-object recall candidate: 960-b16.
 - Single seed, no repeats; differences under ~1 pt are within noise and should not be
-  read as stable effects.
+  read as stable effects. All four models were looked at on test during selection, so
+  test is no longer a strictly untouched confirmation split; model choice should rest
+  on val and test used only for reporting.
 
 ## 8. Files
 
