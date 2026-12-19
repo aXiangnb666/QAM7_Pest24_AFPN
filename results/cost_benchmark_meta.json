@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-20 00:18:12",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "vram_total_GB": 8.59,
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "ultralytics": "8.4.218",
+  "precision": "FP16",
+  "batch": 1,
+  "tta": false,
+  "image": "D:\\QAM7_data\\yolo_v2\\images\\val\\0019170.jpg",
+  "warmup": {
+    "inference": 50,
+    "e2e": 20
+  },
+  "iters": {
+    "inference": 200,
+    "e2e": 200
+  },
+  "gflops_tool": "ultralytics.utils.torch_utils.get_flops (ultralytics-thop)",
+  "note": "latency is hardware-specific; this run used the development laptop GPU, not the 4090 training server"
+}

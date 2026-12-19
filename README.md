@@ -96,6 +96,22 @@ Size-bucketed AP on val (pycocotools COCOeval, IoU 0.5:0.95; small < 32²):
   All four models were inspected on test during selection, so test is not a strictly
   untouched split; further selection should rely on val.
 
+### Cost and test-split APs
+
+Measured with `cost_benchmark.csv` / `test_aps.csv` (details in `results/cost_benchmark.md`
+and `results/test_aps.md`). Latency was measured on the RTX 4060 Laptop development GPU
+(FP16, batch 1, 200 iterations, CUDA-synced); absolute values are hardware-specific.
+
+| Model | Input | Params (M) | GFLOPs | Inference median (ms) | End-to-end median (ms) | Peak VRAM (GB) | Test AP_small (COCOeval) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| R800 | 800 | 11.145 | 44.83 | 9.59 | 10.61 | 0.06 | 0.3375 |
+| P2-800 | 800 | 10.866 | 61.51 | 12.35 | 13.28 | 0.11 | 0.3387 |
+| P2-960 | 960 | 10.866 | 88.57 | 16.33 | 17.36 | 0.16 | 0.3442 |
+| P2-1280 | 1280 | 10.866 | 157.46 | 29.71 | 28.82 | 0.18 | 0.3431 |
+
+Test AP_small is flat between 960 and 1280 (0.3442 → 0.3431), consistent with the val
+size-bucket result; COCOeval APs are reported separately from Ultralytics `model.val`.
+
 ## Weight-transfer pitfall (why three P2 runs were discarded)
 
 Adding the P2 branch shifts the layer indices of the P3/P4/P5 neck and the Detect head
@@ -108,7 +124,9 @@ branch only runs when `self.ckpt` is set).
 The valid path (`src/train/res_p2.py`): remap COCO weights with an explicit per-layer
 semantic map and shape check, **save the remapped model to a `.pt`**, then reload it with
 `YOLO(.pt)` and train with `pretrained=True`. Audit on the nc=24 trainer model:
-319 / 437 tensors migrated, **90.76 % of trainable parameters**, stride asserted
+319 / 437 tensors migrated; **88.9 % of trainable parameters** in the saved checkpoint
+(10.866 M params; a freshly built nc=24 model would have 10.643 M / 90.76 %, but the
+actual trained checkpoint keeps cv3 mid-channels at 80). Stride asserted
 `[4, 8, 16, 32]`. Details in `docs/P2_experiment_log.md` and `results/audit/`.
 
 ## Repository layout
@@ -133,6 +151,9 @@ results/perclass_5way_test.csv   24-class AP50: R800 / P2-800 / 960-b16 / 960-b8
 results/perclass/                per-class val/test AP50 for each P2 run
 results/size_ap_result.json      size-bucketed AP (COCOeval)
 results/audit/                   437-tensor transfer report and nc=24 audit
+results/cost_benchmark.*         Params / GFLOPs / latency / VRAM for the four models
+results/test_aps.*               test-split COCOeval APs (small/medium) for the four models
+results/annotation_overlay_check/ 28-image sampled overlay review (sheets + sample list)
 docs/P2_experiment_log.md        full detection-side experiment log
 docs/Early-term_报告草稿.md       early-term report draft (Chinese)
 docs/Task4_plan.md               Task 4 (Retriever-Editor-Validator) architecture and corpus plan

@@ -1,0 +1,5 @@
+model,input,map50_95,map50,ap_small,ap_medium,ap_large,ar_small,ar_medium,ultralytics_map50,ultralytics_map50_95,predictions
+R800,800,0.4456,0.7002,0.3375,0.4641,0.4365,0.5668,0.6286,0.7043,0.4469,C:\Users\30251\Desktop\新建文件夹\毕设\QAM7\01_detection\runs_local\test_aps\R800\predictions.json
+P2-800,800,0.4479,0.703,0.3387,0.4652,0.4168,0.5921,0.6266,0.707,0.4493,C:\Users\30251\Desktop\新建文件夹\毕设\QAM7\01_detection\runs_local\test_aps\P2-800\predictions.json
+P2-960,960,0.4593,0.7188,0.3442,0.4752,0.4112,0.5836,0.6266,0.723,0.4609,C:\Users\30251\Desktop\新建文件夹\毕设\QAM7\01_detection\runs_local\test_aps\P2-960\predictions.json
+P2-1280,1280,0.4697,0.7271,0.3431,0.4788,0.5168,0.5839,0.6293,0.7317,0.4714,C:\Users\30251\Desktop\新建文件夹\毕设\QAM7\01_detection\runs_local\test_aps\P2-1280\predictions.json

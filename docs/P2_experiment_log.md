@@ -58,13 +58,17 @@ model, stride asserted equal to `[4, 8, 16, 32]`):
 
 - 319 / 437 tensors semantically migrated (backbone 162, top-down 48, bottom-up 60,
   Detect cv2 42, DFL 1, matching BN counters 6);
-- 30 tensors shape-mismatched (cv3 mid-layers: c3 changes 128 → 64 with P2 and nc=24),
-  6 final classification layers (nc 80 → 24), 82 new P2 tensors (random by design);
-- **90.76 % of trainable parameters** (9,659,504 / 10,643,216, nc=24 trainer model);
-  the 88.74 % printed in the training log uses the nc=80 pre-migration model
-  (10,905,718 state_dict elements) as denominator and must not be mixed with this
-  figure. For the same reason, the summary CSV's 10.87 M parameter count refers to the
-  pre-migration model; the trained model has 10.643 M parameters.
+- 30 tensors shape-mismatched (cv3 mid-layers: source channels 128 vs 80 in the saved
+  P2 model), 6 final classification layers (nc 80 → 24), 82 new P2 tensors (random by
+  design);
+- **88.9 % of trainable parameters in the saved checkpoint** (9,659,504 / 10,866,192).
+  Corrected 2026-12-20: the earlier 90.76 % (9,659,504 / 10,643,216) was computed on a
+  freshly constructed `DetectionModel(cfg, nc=24)`, whose cv3 mid-channels are 64; the
+  checkpoint that training actually saved has cv3 mid-channels 80 and 10,866,192
+  parameters (confirmed by the fused summary in the log: 10,855,536). The tensor counts
+  (319 OK / 30 shape / 88 none) are unchanged. The 88.74 % printed in the training log
+  uses the nc=80 pre-migration model (10,905,718 state_dict elements) as denominator
+  and should not be mixed with either figure.
 - `Transferred 429/437 items` in the log is a key+shape count including BN buffers, not
   429 semantically correct tensors.
 - The optimizer actually used is MuSGD (lr 0.01, momentum 0.9); `args.yaml` records the

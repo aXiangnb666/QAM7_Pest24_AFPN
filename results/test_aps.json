@@ -1,0 +1,58 @@
+[
+  {
+    "model": "R800",
+    "input": 800,
+    "map50_95": 0.4456,
+    "map50": 0.7002,
+    "ap_small": 0.3375,
+    "ap_medium": 0.4641,
+    "ap_large": 0.4365,
+    "ar_small": 0.5668,
+    "ar_medium": 0.6286,
+    "ultralytics_map50": 0.7043,
+    "ultralytics_map50_95": 0.4469,
+    "predictions": "C:\\Users\\30251\\Desktop\\\u65b0\u5efa\u6587\u4ef6\u5939\\\u6bd5\u8bbe\\QAM7\\01_detection\\runs_local\\test_aps\\R800\\predictions.json"
+  },
+  {
+    "model": "P2-800",
+    "input": 800,
+    "map50_95": 0.4479,
+    "map50": 0.703,
+    "ap_small": 0.3387,
+    "ap_medium": 0.4652,
+    "ap_large": 0.4168,
+    "ar_small": 0.5921,
+    "ar_medium": 0.6266,
+    "ultralytics_map50": 0.707,
+    "ultralytics_map50_95": 0.4493,
+    "predictions": "C:\\Users\\30251\\Desktop\\\u65b0\u5efa\u6587\u4ef6\u5939\\\u6bd5\u8bbe\\QAM7\\01_detection\\runs_local\\test_aps\\P2-800\\predictions.json"
+  },
+  {
+    "model": "P2-960",
+    "input": 960,
+    "map50_95": 0.4593,
+    "map50": 0.7188,
+    "ap_small": 0.3442,
+    "ap_medium": 0.4752,
+    "ap_large": 0.4112,
+    "ar_small": 0.5836,
+    "ar_medium": 0.6266,
+    "ultralytics_map50": 0.723,
+    "ultralytics_map50_95": 0.4609,
+    "predictions": "C:\\Users\\30251\\Desktop\\\u65b0\u5efa\u6587\u4ef6\u5939\\\u6bd5\u8bbe\\QAM7\\01_detection\\runs_local\\test_aps\\P2-960\\predictions.json"
+  },
+  {
+    "model": "P2-1280",
+    "input": 1280,
+    "map50_95": 0.4697,
+    "map50": 0.7271,
+    "ap_small": 0.3431,
+    "ap_medium": 0.4788,
+    "ap_large": 0.5168,
+    "ar_small": 0.5839,
+    "ar_medium": 0.6293,
+    "ultralytics_map50": 0.7317,
+    "ultralytics_map50_95": 0.4714,
+    "predictions": "C:\\Users\\30251\\Desktop\\\u65b0\u5efa\u6587\u4ef6\u5939\\\u6bd5\u8bbe\\QAM7\\01_detection\\runs_local\\test_aps\\P2-1280\\predictions.json"
+  }
+]
