@@ -1,17 +1,22 @@
 -- Task 4 corpus schema (SQLite). Four source types feed these tables.
 -- Everything that can be checked in code lives here; the LLM never computes it.
 
--- S1/S2: action thresholds (looked up by code, never hard-coded in prompts)
+-- S1/S2: action thresholds and monitoring triggers, looked up by code.
+-- Unit rule: an action_threshold is compared only with a field count of the SAME
+-- survey_method (per_100_hills / per_100_holes / per_100_plants). A monitoring_trigger
+-- may use light_trap_per_night. Never compare a light-trap count with a field threshold.
 CREATE TABLE IF NOT EXISTS thresholds (
     threshold_id   INTEGER PRIMARY KEY,
+    threshold_type TEXT    NOT NULL,          -- action_threshold | monitoring_trigger
     pest_id        INTEGER NOT NULL,          -- 0..23, matches configs/data.yaml
     pest_name      TEXT    NOT NULL,
     crop           TEXT    NOT NULL,          -- e.g. rice
-    region         TEXT    NOT NULL,          -- e.g. Jiangsu
+    region         TEXT    NOT NULL,          -- e.g. Jiangsu / Jiangyin
     growth_stage   TEXT    NOT NULL,          -- seedling / tillering / ...
-    metric         TEXT    NOT NULL,          -- individuals_per_trap_per_night / per_hill / ...
+    survey_method  TEXT    NOT NULL,          -- per_100_hills | per_100_holes | per_100_plants | per_trap_per_night
+    metric         TEXT    NOT NULL,          -- same vocabulary as survey_method
     value          REAL    NOT NULL,
-    unit           TEXT    NOT NULL,
+    unit           TEXT    NOT NULL,          -- must equal survey_method
     year           INTEGER NOT NULL,
     source_id      TEXT    NOT NULL,          -- -> sources.source_id
     quote          TEXT,                      -- original sentence for audit
@@ -26,7 +31,7 @@ CREATE TABLE IF NOT EXISTS products (
     formulation        TEXT,
     crop               TEXT NOT NULL,
     region             TEXT NOT NULL,
-    phi_days           INTEGER,               -- pre-harvest interval
+    phi_days           INTEGER,               -- pre-harvest interval; check harvest_date - planned_application_date >= phi_days
     registrant         TEXT,
     valid_until        TEXT,
     source_id          TEXT NOT NULL,
@@ -40,7 +45,7 @@ CREATE TABLE IF NOT EXISTS resistance (
     active_ingredient  TEXT NOT NULL,
     region             TEXT NOT NULL,
     year               INTEGER NOT NULL,
-    status             TEXT NOT NULL,         -- reported / not_reported / ...
+    status             TEXT NOT NULL,         -- resistant | not_reported | unknown (not_reported != proven susceptible)
     source_id          TEXT NOT NULL
 );
 

@@ -132,6 +132,9 @@ results/size_ap_result.json      size-bucketed AP (COCOeval)
 results/audit/                   437-tensor transfer report and nc=24 audit
 docs/P2_experiment_log.md        full detection-side experiment log
 docs/Early-term_报告草稿.md       early-term report draft (Chinese)
+docs/Task4_plan.md               Task 4 (Retriever-Editor-Validator) architecture and corpus plan
+corpus/schema.sql                corpus schema: thresholds, products, resistance, passages, sources
+src/rag/llm_client.py            OpenAI-compatible LLM client (local server or API), logging + cache
 ```
 
 ## Reproducing
