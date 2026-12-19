@@ -23,6 +23,8 @@ factors that dominate difficulty. The smallest class, Rice planthopper, is often
   scattered duplicates, 2,280 images / 9 %, removed): **train 12,038 / val 4,697 /
   test 7,503** (24,238 after de-duplication), all 24 classes in every part. Frozen as
   version 2. Class names are in `configs/data.yaml`.
+- The split IDs are published as `splits/v2.json` (image-ID lists only: no images, no
+  file paths). The three lists are pairwise disjoint and cover the 24,238 images.
 
 ## Results (v2 test split, seed 0, 300-epoch budget, early stopping patience 100)
 
@@ -125,6 +127,7 @@ src/train/afpn.py, bifpn.py, nwd_loss.py, inner_loss.py, attention.py, screen.py
 src/eval/eval_perclass.py        val/test per-class AP50 (+ optional plots, predictions.json)
 src/eval/eval_size_ap.py         COCO size-bucket AP from predictions.json
 configs/yolov8s-p2.yaml          P2-head model config (Detect on layers 18, 21, 24, 27)
+splits/v2.json                   frozen v2 split: train 12,038 / val 4,697 / test 7,503 image IDs
 results/metrics.csv              recorded runs
 results/perclass_5way_test.csv   24-class AP50: R800 / P2-800 / 960-b16 / 960-b8 / 1280-b8
 results/perclass/                per-class val/test AP50 for each P2 run
@@ -175,3 +178,10 @@ outside the repository due to size.
   dataset yaml is known; the trainer rebuilds it with `nc = 24` from the data yaml.
 - Pest24 is public for non-commercial use by the Institute of Intelligent Machines, CAS;
   see the paper (Computers and Electronics in Agriculture, 2020).
+- **Licence note (Ultralytics / AGPL-3.0).** The detector code and the pre-trained
+  checkpoints in this project build on the Ultralytics `ultralytics` package, which is
+  released under the GNU Affero General Public License v3.0 (AGPL-3.0). Use of Ultralytics
+  code and models carries the obligations of that licence. This note records the licence
+  of the Ultralytics components; it does not by itself relicense every file in this
+  repository under AGPL-3.0, and any redistribution of Ultralytics-derived code or
+  weights must comply with AGPL-3.0.
