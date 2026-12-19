@@ -1,0 +1,21 @@
+module,tensor_match,note
+backbone/topdown 层0,6/6,与 COCO 一致
+backbone/topdown 层1,6/6,与 COCO 一致
+backbone/topdown 层2,24/24,与 COCO 一致
+backbone/topdown 层3,6/6,与 COCO 一致
+backbone/topdown 层4,36/36,与 COCO 一致
+backbone/topdown 层5,6/6,与 COCO 一致
+backbone/topdown 层6,36/36,与 COCO 一致
+backbone/topdown 层7,6/6,与 COCO 一致
+backbone/topdown 层8,24/24,与 COCO 一致
+backbone/topdown 层9,12/12,与 COCO 一致
+backbone/topdown 层12,24/24,与 COCO 一致
+backbone/topdown 层15,24/24,与 COCO 一致
+bottom-up 层22(源16),6/6,与 COCO 一致
+bottom-up 层24(源18),24/24,与 COCO 一致
+bottom-up 层25(源19),6/6,与 COCO 一致
+bottom-up 层27(源21),24/24,与 COCO 一致
+Detect cv2 组1/2/3(回归),42/42,与 COCO 一致
+Detect dfl,1/1,与 COCO 一致
+Detect cv3(分类),6/56,50 项未迁移 + 6 项 BN 计数缓冲匹配
+P2 新增路径,0/82,随机(预期)

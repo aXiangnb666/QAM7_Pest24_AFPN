@@ -4,95 +4,165 @@ Final-year project (QHM6706). The system has two halves: (1) **very-small-object
 detection** on the public **Pest24** dataset, and (2) a **Retriever-Editor-Validator**
 multi-agent workflow that turns detections into grounded, checkable recommendations.
 
-This repository currently holds the detection half. It trains a **YOLOv8s baseline**
-and then runs a controlled ablation over six single-point changes (neck, head and loss
-variants) to find what actually helps very small targets.
+This repository currently holds the detection half: a YOLOv8s baseline, a controlled
+ablation over single-point neck/head/loss changes, and the result that survives them —
+an extra stride-4 **P2 detection head** combined with **input upscaling**.
 
 ## Problem
 
 Pest24 field-trap images contain pests that occupy a tiny fraction of the frame. The
 paper names *relative scale*, *instance count* and *object adhesion* as the three
 factors that dominate difficulty. The smallest class, Rice planthopper, is often below
-5 px at 800 × 600 and stays near zero recall across every variant tested here.
+5 px at 800 × 600 and has very low recall across every variant tested here.
 
 ## Data
 
 - **Pest24**: 25,378 annotated trap images, 24 classes. The official public release is
   **800 × 600** (the 2095 × 1944 raw images described in the paper were never released).
-- The dataset is used with its **official ImageSets split (5:2:3) plus global MD5
-  de-duplication** (byte-identical scattered duplicates, 2,280 images / 9%, removed),
-  giving **train 12,038 / val 4,697 / test 7,503** (24,238 after de-duplication), with
-  all 24 classes in every part. The split is frozen as version 2.
-- Class names (numeric-id → English mapping from the paper's Table 1) are in
-  `configs/data.yaml`.
+- **Official ImageSets split (5:2:3) plus global MD5 de-duplication** (byte-identical
+  scattered duplicates, 2,280 images / 9 %, removed): **train 12,038 / val 4,697 /
+  test 7,503** (24,238 after de-duplication), all 24 classes in every part. Frozen as
+  version 2. Class names are in `configs/data.yaml`.
 
-## Results (YOLOv8s, imgsz 640, seed 0, 300 epochs)
+## Results (v2 test split, seed 0, 300-epoch budget, early stopping patience 100)
 
-| model | neck / change | test mAP50 | test mAP50-95 |
-|-------|---------------|-----------|--------------|
-| YOLOv8s baseline | PAFPN, COCO pre-trained | **0.6849** | 0.4323 |
-| YOLOv8s | PAFPN, random init | 0.6261 | 0.3737 |
-| YOLOv8s + AFPN | AFPN | 0.6055 | 0.3628 |
-| YOLOv8s + BiFPN | BiFPN | 0.6007 | 0.3580 |
+### Resolution and single-point ablations (640 baseline)
 
-The 0.6849 baseline uses effective batch 32 via gradient accumulation (`nbs=32`); the
-earlier 0.681 row in `results/metrics.csv` is the same setup at batch 8.
+| model / change | imgsz | batch | test mAP50 | test mAP50-95 |
+|---|---:|---:|---:|---:|
+| YOLOv8s baseline | 640 | 8 (nbs 32) | 0.6849 | 0.4323 |
+| YOLOv8s random-neck control | 640 | 8 | 0.6261 | 0.3737 |
+| YOLOv8s + AFPN neck | 640 | 8 | 0.6055 | 0.3628 |
+| YOLOv8s + BiFPN neck | 640 | 8 | 0.6007 | 0.3580 |
+| NWD loss / SimAM / Inner-CIoU | 640 | 8 | ≤ baseline | ≤ baseline |
+| **YOLOv8s baseline at native size** | **800** | **16** | **0.7043** | **0.4469** |
 
-### Ablation conclusion
+With the neck initialised from scratch, PAFPN still beats AFPN and BiFPN, and the
+COCO pre-trained neck accounts for the remaining gap to the baseline (≈ 6 points). The
+neck question is closed: none of AFPN, BiFPN, NWD, SimAM or Inner-CIoU beats the plain
+pre-trained YOLOv8s.
 
-Six single-point changes were tested against the baseline — AFPN, BiFPN, an extra P2
-head, NWD loss, SimAM attention and Inner-CIoU loss — and **none beat the baseline**.
-The controlled comparison isolates the two effects:
+### P2 detection head and input upscaling
 
-- **Structure**: with the neck initialised from scratch, PAFPN (0.626) still beats
-  AFPN (0.606) and BiFPN (0.601).
-- **Pre-training**: the COCO pre-trained neck adds the rest of the gap (0.685 vs 0.626,
-  ≈ 6 points).
+| exp | imgsz | batch | epochs (best) | test mAP50 | mAP50-95 | P | R |
+|---|---:|---:|---|---:|---:|---:|---:|
+| R800 baseline | 800 | 16 | early stop | 0.7043 | 0.4469 | 0.7933 | 0.6601 |
+| P2-800 | 800 | 16 | 178 (71) | 0.7051 | 0.4489 | 0.6588 | 0.7158 |
+| P2-960-b16 | 960 | 16 | 183 (83) | 0.7207 | 0.4603 | 0.6679 | 0.7267 |
+| P2-960-b8 (batch control) | 960 | 8 | 203 (103) | 0.7124 | 0.4575 | 0.7207 | 0.6896 |
+| **P2-1280-b8** | 1280 | 8 | 180 (80) | **0.7294** | **0.4708** | 0.7118 | 0.7227 |
 
-The conclusion is that the original pre-trained YOLOv8s is already the best setting for
-this data, and the very small targets are limited by data/label scale rather than by
-the network. The negative result is kept because it closes the neck question cleanly.
+960 and 1280 are **upscaling** (interpolation) of the 800 × 600 release, not native
+resolution: a 7 px target becomes ≈ 8.4 px at 960 and ≈ 11.2 px at 1280.
+
+Hard classes, test AP50:
+
+| class | R800 | P2-800 | 960-b16 | 960-b8 | 1280-b8 |
+|---|---:|---:|---:|---:|---:|
+| Rice planthopper | 0.0922 | 0.1350 | 0.1654 | 0.1817 | 0.2131 |
+| Plutella xylostella | 0.0955 | 0.1427 | 0.1417 | 0.1562 | 0.1930 |
+| Eight-character tiger | 0.1432 | 0.2142 | 0.3202 | 0.1758 | 0.2091 |
+
+Size-bucketed AP on val (pycocotools COCOeval, IoU 0.5:0.95; small < 32²):
+
+| exp | AP_small | AP_medium | AR_small |
+|---|---:|---:|---:|
+| R800 | 0.2956 | 0.4643 | — |
+| P2-800 | 0.3077 | 0.4584 | — |
+| P2-960-b16 | 0.3192 | 0.4705 | 0.5951 |
+| P2-960-b8 | 0.3169 | 0.4696 | 0.5736 |
+| P2-1280-b8 | 0.3192 | 0.4751 | 0.5542 |
+
+### Reading the results
+
+- **P2 at 800** keeps overall mAP flat (+0.09 pt) while lifting the three hardest classes
+  by 46–50 % and small-object AP by 4.1 %, at the cost of precision (0.793 → 0.659) and
+  a recall gain (0.660 → 0.716).
+- **Upscaling** raises test mAP50 monotonically (0.7051 → 0.7207 → 0.7294), and the 1280
+  run recovers precision (0.7118). The batch control shows that physical batch 16 → 8 at
+  960 costs 0.83 pt, so the clean upscaling gain 960 → 1280 at batch 8 is **+1.70 pt**,
+  not the naive +0.87 pt.
+- Small AP stops improving after 960 and small AR drops at 1280. Overall candidate:
+  P2-1280-b8; small-object-recall candidate: P2-960-b16.
+- Val mAP50 is flat between 960 and 1280; only test and val mAP50-95 keep rising.
+- Single seed; differences below ≈ 1 pt are not claimed as stable. Eight-character tiger
+  (≈ 99 train instances) and Nematode trench (≈ 100) swing by 12–14 pt across configs.
+
+## Weight-transfer pitfall (why three P2 runs were discarded)
+
+Adding the P2 branch shifts the layer indices of the P3/P4/P5 neck and the Detect head
+(16/18/19/21 → 22/24/25/27, Detect 22 → 28). Ultralytics loads checkpoints **by key
+name**, so `model.load()` silently skipped the moved layers and the whole head; and
+`YOLO(yaml)` has `self.ckpt = None`, so `Model.train` never passes manually loaded
+weights to the trainer (the `weights = None if pretrained is False else self.model`
+branch only runs when `self.ckpt` is set).
+
+The valid path (`src/train/res_p2.py`): remap COCO weights with an explicit per-layer
+semantic map and shape check, **save the remapped model to a `.pt`**, then reload it with
+`YOLO(.pt)` and train with `pretrained=True`. Audit on the nc=24 trainer model:
+319 / 437 tensors migrated, **90.76 % of trainable parameters**, stride asserted
+`[4, 8, 16, 32]`. Details in `docs/P2_experiment_log.md` and `results/audit/`.
 
 ## Repository layout
 
 ```
-src/data/prepare.py            data pipeline: parse → dedup → subset → split → audit → YOLO export
+src/data/prepare.py              data pipeline: parse → dedup → subset → split → audit → YOLO export
 src/data/make_official_split.py  official ImageSets + MD5 de-dup → frozen v2 split
 src/data/export_v2.py            VOC → YOLO export for the v2 split
 src/train/train_baseline_v2.py   YOLOv8s baseline (v2, 300 epochs, nbs gradient accumulation)
 src/train/train_baseline_randneck.py  random-neck control (pre-training value)
-src/train/train_baseline_p2.py   P2-head variant
-src/train/afpn.py + model_afpn.py + train_afpn.py     AFPN neck (3-level port)
-src/train/bifpn.py + model_bifpn.py + train_bifpn.py  BiFPN neck
-src/train/nwd_loss.py + train_baseline_nwd.py          NWD loss
-src/train/inner_loss.py                                Inner-CIoU loss
-src/train/attention.py                                 SimAM attention
-src/train/screen.py                                    quick-screening harness (--method)
-configs/yolov8s-p2.yaml        P2-head model config
-configs/yolov8s-simam.yaml     SimAM-attention model config
-results/metrics.csv            recorded experiment results
-docs/AFPN_移植方案.md           AFPN migration plan
+src/train/train_baseline_p2.py   early P2 attempt (superseded — see pitfall above)
+src/train/res_p2.py              final P2 training script (semantic re-map + .pt checkpoint)
+src/train/audit_initialization.py  nc=24 transfer audit, stride assertion
+src/train/final_pipeline.py      unattended 960 → 1280 launcher used on the server
+src/train/afpn.py, bifpn.py, nwd_loss.py, inner_loss.py, attention.py, screen.py
+src/eval/eval_perclass.py        val/test per-class AP50 (+ optional plots, predictions.json)
+src/eval/eval_size_ap.py         COCO size-bucket AP from predictions.json
+configs/yolov8s-p2.yaml          P2-head model config (Detect on layers 18, 21, 24, 27)
+results/metrics.csv              recorded runs
+results/perclass_5way_test.csv   24-class AP50: R800 / P2-800 / 960-b16 / 960-b8 / 1280-b8
+results/perclass/                per-class val/test AP50 for each P2 run
+results/size_ap_result.json      size-bucketed AP (COCOeval)
+results/audit/                   437-tensor transfer report and nc=24 audit
+docs/P2_experiment_log.md        full detection-side experiment log
+docs/Early-term_报告草稿.md       early-term report draft (Chinese)
 ```
 
 ## Reproducing
 
-1. Obtain Pest24 (official release, 800 × 600) and place it under `raw/`.
-2. Install: `pip install ultralytics` (plus a CUDA-enabled `torch` on Windows — see note).
-3. Point the path constants at the top of the scripts at your `raw/` and output dirs.
+1. Obtain Pest24 (official release, 800 × 600) under `raw/`.
+2. `pip install ultralytics pycocotools` (plus a CUDA build of `torch`).
+3. Point the path constants at the top of the scripts at your data and output dirs.
 4. Build the v2 split and train:
 
 ```bash
 python src/data/make_official_split.py          # frozen v2 split (official + de-dup)
 python src/data/export_v2.py                    # VOC → YOLO for v2
-python src/train/train_baseline_v2.py --epochs 300 --imgsz 640 --batch 8 --nbs 32
+python src/train/train_baseline_v2.py --epochs 300 --imgsz 800 --batch 16 --nbs 32
+python src/train/res_p2.py --imgsz 1280 --batch 8 --nbs 32 --epochs 300 --name phase2_p2_1280
 ```
 
-All random steps use `seed = 0`.
+5. Evaluate and bucket by size:
+
+```bash
+python src/eval/eval_perclass.py --weights runs/phase2_p2_1280/weights/best.pt \
+    --data data/yolo_v2/data.yaml --imgsz 1280 --batch 8 --tag p2_1280 --save-json --plots
+python src/eval/eval_size_ap.py --build-gt --images data/yolo_v2/images/val \
+    --labels data/yolo_v2/labels/val --data data/yolo_v2/data.yaml
+python src/eval/eval_size_ap.py --pred runs/detect/final_p2_1280_val/predictions.json \
+    --gt results/val_gt_coco.json --tag p2_1280
+```
+
+All random steps use `seed = 0`. Training weights (`.pt`), logs and archives are kept
+outside the repository due to size.
 
 ## Notes
 
-- The data pipeline is CPU-only; training needs a GPU (≥ 8 GB for YOLOv8s @ 640).
-- On Windows, PyPI's `torch` wheel is CPU-only; install the CUDA build with
-  `pip install torch --index-url https://download.pytorch.org/whl/cu128`.
-- Pest24 is made public for non-commercial use by the Institute of Intelligent
-  Machines, CAS; see the paper (Computers and Electronics in Agriculture, 2020).
+- The data pipeline is CPU-only; training needs a GPU. P2 at 1280 with batch 8 fits in
+  24 GB; batch 16 at 1280 does not.
+- Ultralytics `model.val` and pycocotools `COCOeval` differ by ≈ 0.002 mAP50-95 on the
+  same predictions; the two are reported separately.
+- `configs/yolov8s-p2.yaml` declares `nc: 80` (COCO) so it can be built before the
+  dataset yaml is known; the trainer rebuilds it with `nc = 24` from the data yaml.
+- Pest24 is public for non-commercial use by the Institute of Intelligent Machines, CAS;
+  see the paper (Computers and Electronics in Agriculture, 2020).

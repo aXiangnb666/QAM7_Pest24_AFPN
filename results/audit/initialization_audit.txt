@@ -1,0 +1,18 @@
+P2 第四次训练 - 初始化验收结论 (v1.1, nc=24 实际模型)
+============================================================
+逐 Tensor 状态: OK 319 / SHAPE 30 / NONE 88 / 共 437
+语义正确迁移(OK): 319
+  - Backbone 162 + Top-down 48 + Bottom-up 60 + cv2 42 + dfl 1 + 语义正确 BN 计数缓冲 6
+cv3 分类分支(共 56 项):
+  - 未迁移 50 项 = 中间层 30 + 最终层 6 + P2分类头 14
+  - 匹配 6 项 = 语义对应的 BN 计数缓冲(num_batches_tracked)
+P2 新增路径(neck+cv2.0+cv3.0)随机: 82
+排除的跨模块错配 num_batches_tracked: 9 (neck 18/19/21, numel=0)
+
+覆盖率:
+  state_dict 元素覆盖率: 9678057/10664342 = 90.7516%
+  可训练参数覆盖率(named_parameters): 9659504/10643216 = 90.7574%
+
+说明: 'Transferred 429/437' 是训练器 model.load 的 key+shape 匹配数，
+包含 num_batches_tracked 标量缓冲，不等于语义正确迁移数。
+stride 断言: [4, 8, 16, 32] 通过。

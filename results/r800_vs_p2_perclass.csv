@@ -1,0 +1,25 @@
+class_id,name,R800_ap50,P2_ap50,delta,rel_change_pct
+0,Rice planthopper,0.0922,0.135,0.0428,46.42
+1,Rice Leaf Roller,0.6242,0.6445,0.0203,3.25
+2,Striped rice borer,0.7636,0.7621,-0.0015,-0.2
+3,Armyworm,0.8439,0.8421,-0.0018,-0.21
+4,Bollworm,0.9359,0.9327,-0.0032,-0.34
+5,Meadow borer,0.8584,0.8569,-0.0015,-0.17
+6,Athetis lepigone,0.7907,0.7923,0.0016,0.2
+7,Spodoptera litura,0.7688,0.7499,-0.0189,-2.46
+8,Spodoptera exigua,0.6092,0.6029,-0.0063,-1.03
+9,Stem borer,0.7466,0.7359,-0.0107,-1.43
+10,Little Gecko,0.8977,0.8952,-0.0025,-0.28
+11,Plutella xylostella,0.0955,0.1427,0.0472,49.42
+12,Spodoptera cabbage,0.7028,0.683,-0.0198,-2.82
+13,Scotogramma trifolii Rottemberg,0.678,0.6657,-0.0123,-1.81
+14,Yellow tiger,0.6634,0.6405,-0.0229,-3.45
+15,Land tiger,0.7461,0.7399,-0.0062,-0.83
+16,Eight-character tiger,0.1432,0.2142,0.071,49.58
+17,Holotrichia oblita,0.6426,0.5824,-0.0602,-9.37
+18,Holotrichia parallela,0.9426,0.9433,0.0007,0.07
+19,Anomala corpulenta,0.978,0.9742,-0.0038,-0.39
+20,Gryllotalpa orientalis,0.9794,0.9749,-0.0045,-0.46
+21,Nematode trench,0.6811,0.6937,0.0126,1.85
+22,Agriotes fuscicollis Miwa,0.8719,0.8829,0.011,1.26
+23,Melahotus,0.8468,0.8365,-0.0103,-1.22
