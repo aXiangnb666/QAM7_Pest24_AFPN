@@ -21,20 +21,27 @@ from datetime import datetime, timezone
 
 DEFAULT_LOG = "llm_log.jsonl"
 DEFAULT_CACHE = "cache"
+CLIENT_VERSION = "llm_client/0.2"
 
 
 class LLMClient:
     def __init__(self, base_url, model, api_key_env="LLM_API_KEY",
-                 log_path=DEFAULT_LOG, cache_dir=DEFAULT_CACHE, timeout=120):
+                 log_path=DEFAULT_LOG, cache_dir=DEFAULT_CACHE, timeout=120,
+                 client_version=CLIENT_VERSION):
         self.base_url = base_url.rstrip("/")
         self.model = model                      # exact snapshot id, not a moving alias
         self.api_key = os.environ.get(api_key_env, "")
         self.log_path = log_path
         self.cache_dir = cache_dir
         self.timeout = timeout
+        self.client_version = client_version
         os.makedirs(cache_dir, exist_ok=True)
 
     # ---- helpers ---------------------------------------------------------
+    @staticmethod
+    def _sha_text(obj):
+        return hashlib.sha256(obj.encode("utf-8")).hexdigest()
+
     @staticmethod
     def _sha(obj):
         blob = json.dumps(obj, sort_keys=True, ensure_ascii=False).encode("utf-8")
@@ -101,17 +108,25 @@ class LLMClient:
                           ensure_ascii=False, indent=2)
 
         parsed = json.loads(raw_content)
+        generation_config = {
+            "model": self.model,
+            "temperature": temperature,
+            "response_format": payload.get("response_format"),
+        }
         self._log({
             "request_id": request_id,
+            "client_version": self.client_version,
             "model": self.model,
             "prompt_version": prompt_version,
             "prompt_sha256": self._sha({"messages": messages}),
+            "generation_config": generation_config,
             "temperature": temperature,
             "passage_ids": passage_ids or [],
             "request_key": request_key,
             "cache_hit": cache_hit,
             "latency_ms": int((time.time() - started) * 1000),
             "raw_response": raw_content,
+            "response_sha256": self._sha_text(raw_content),
             "timestamp": datetime.now(timezone.utc).isoformat(),
         })
         return parsed
