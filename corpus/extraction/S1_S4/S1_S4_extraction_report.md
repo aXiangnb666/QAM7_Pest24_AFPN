@@ -99,3 +99,13 @@
 3. 无数值比较词的行是否统一按 `>=`；S1-T10“过”是否按 `>`。
 4. 靶标归一表是否通过；`螟虫` 19 行保持 ambiguous 不参与推荐。
 5. `bin 2`：S2 江苏原文补充与证据等级标记（下一步做；拿不到时保留 `repost/C`）。
+
+## 6. 审核意见落地（2026-12-20 17:52）
+
+按审核意见完成修订（`DECISIONS.md` D9）：
+1. `schema_v2.sql` / `migrate_v1_to_v2.sql` / `schema_v2.patch` 已更新：`thresholds` 增加 `unit_status`、`pest_species*`、`review_status`（needs_review/approved/rejected）、`threshold_usable`（默认 0，CHECK 强制 approved+显式比较符+单位 explicit 才可 1）；`comparator_normalized` 仅 NULL 或显式词表（无比较词保持 NULL，不再写 `''`）；`product_uses` 改为两层映射（`detect_class*` 与 `target_normalized*` 分离，含一致性 CHECK）；`passages/products/resistance` 加 `review_status`。临时库约束测试通过（5 类非法写入均被拒）。
+2. 候选文件已更新：S1 12 条、S4 11 条全部 `review_status=needs_review`、`threshold_usable=0`；新增 `pest_species/pest_species_status/unit_status`。S1-T10 保持 `comparator='>'` 候选 + `unit_status=inferred`（不可用）；无比较词行 `comparator_normalized` 为空。
+3. 两层靶标映射：`extraction/S3_target_mapping/target_mapping_v2.csv`（18 个 raw target）、`product_uses_v2_preview.csv`（3124 行）与计数：target_status = exact 1451 / group 1166 / ambiguous 361 / unmapped 146；detect_class_status = exact 2612 / broad 347 / ambiguous 19 / unmapped 146。
+4. S1 原页供审：`S1_p8_page.png`（PDF p.8，300 dpi 整页）、`S1_p8_table.png`（表 B.1，420 dpi）。
+5. 阈值来源执行 S1+S2；S4 仅背景；S1 待原页抽查前不激活，故 `thresholds` 中目前没有任何 `threshold_usable=1` 行。
+6. 未冻结 corpus_v1.0，未生成 cases_v1，未建正式 SQLite。

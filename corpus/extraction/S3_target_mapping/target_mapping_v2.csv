@@ -1,0 +1,19 @@
+﻿target_raw,uses_rows,detect_class,detect_class_id_label,detect_class_status,target_normalized,target_status,note
+稻飞虱,1166,0,Rice planthopper,exact,稻飞虱,group,Pest24 类 0 为广义 Rice planthopper；农业靶标保留群体名，不当作某一具体种
+稻纵卷叶螟,834,1,Rice Leaf Roller,exact,稻纵卷叶螟,exact,
+二化螟,493,9,Stem borer,exact,二化螟,exact,
+飞虱,342,0,Rice planthopper,broad,,ambiguous,泛称：可触发稻飞虱类调查，但不得据此选具体种阈值/产品
+三化螟,116,2,Striped rice borer,exact,三化螟,exact,
+叶蝉,102,,,unmapped,,unmapped,不在 Pest24 24 类检测类别中；无具体农业靶标证据前保持 unmapped
+螟虫,19,,,ambiguous,,ambiguous,泛称：不得自动归入二化螟/三化螟/大螟
+蓟马,14,,,unmapped,,unmapped,不在 Pest24 24 类检测类别中；无具体农业靶标证据前保持 unmapped
+稻水象甲,11,,,unmapped,,unmapped,不在 Pest24 24 类检测类别中；无具体农业靶标证据前保持 unmapped
+稻苞虫,8,,,unmapped,,unmapped,不在 Pest24 24 类检测类别中；无具体农业靶标证据前保持 unmapped
+稻瘿蚊,6,,,unmapped,,unmapped,不在 Pest24 24 类检测类别中；无具体农业靶标证据前保持 unmapped
+褐飞虱,4,0,Rice planthopper,broad,褐飞虱,exact,检测类 0 为粗类；农业靶标按具体种保留
+大螟,3,5,Meadow borer,exact,大螟,exact,
+潜叶蝇,2,,,unmapped,,unmapped,不在 Pest24 24 类检测类别中；无具体农业靶标证据前保持 unmapped
+灰飞虱,1,0,Rice planthopper,broad,灰飞虱,exact,检测类 0 为粗类；农业靶标按具体种保留
+稻蓟马,1,,,unmapped,,unmapped,不在 Pest24 24 类检测类别中；无具体农业靶标证据前保持 unmapped
+稻黏虫,1,,,unmapped,,unmapped,不在 Pest24 24 类检测类别中；无具体农业靶标证据前保持 unmapped
+象甲,1,,,unmapped,,unmapped,不在 Pest24 24 类检测类别中；无具体农业靶标证据前保持 unmapped

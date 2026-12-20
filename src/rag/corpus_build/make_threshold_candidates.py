@@ -153,9 +153,10 @@ S4_ROWS = [
 ]
 
 FIELDS = ["candidate_id", "source_id", "threshold_type", "pest_id", "pest_name", "pest_name_zh",
-          "in_pest24", "crop", "region", "growth_stage", "variety_type", "survey_method_raw",
-          "survey_method", "metric_raw", "metric", "value_low", "value_high", "value_raw",
-          "unit_raw", "unit", "comparator_raw", "comparator_normalized", "quote", "pdf_page",
+          "pest_species", "pest_species_status", "in_pest24", "crop", "region", "growth_stage",
+          "variety_type", "survey_method_raw", "survey_method", "metric_raw", "metric",
+          "value_low", "value_high", "value_raw", "unit_raw", "unit", "unit_status",
+          "comparator_raw", "comparator_normalized", "threshold_usable", "quote", "pdf_page",
           "printed_page", "table_or_section", "boundary_note", "review_flags", "conflict_with",
           "confidence", "review_status"]
 
@@ -174,7 +175,11 @@ def s1_records():
             "pest_name": "" if pid is None else ["Rice planthopper", "Rice Leaf Roller", "Striped rice borer", "Armyworm",
                                                   "Bollworm", "Meadow borer", "Athetis lepigone", "Spodoptera litura",
                                                   "Spodoptera exigua", "Stem borer"][pid] if pid < 10 else "",
-            "pest_name_zh": r["pest"], "in_pest24": "no" if (pid is None) else "yes",
+            "pest_name_zh": r["pest"],
+            "pest_species": {"稻飞虱": "稻飞虱", "稻纵卷叶螟": "稻纵卷叶螟", "二化螟": "二化螟",
+                             "三化螟": "三化螟", "大螟": "大螟", "稻蓟马": "稻蓟马"}.get(r["pest"], r["pest"]),
+            "pest_species_status": "group" if r["pest"] == "稻飞虱" else "exact",
+            "in_pest24": "no" if (pid is None) else "yes",
             "crop": "rice", "region": "长江中下游（S1 适用范围，p.4 §1；含江苏）",
             "growth_stage": r["stage"], "variety_type": r.get("variety", ""),
             "survey_method_raw": r["survey_raw"], "survey_method": r["survey_method"],
@@ -182,12 +187,14 @@ def s1_records():
             "value_low": "" if r["value_low"] is None else r["value_low"],
             "value_high": "" if r["value_high"] is None else r["value_high"],
             "value_raw": vraw, "unit_raw": r["unit_raw"], "unit": r["unit"],
+            "unit_status": "inferred" if r["cand"] == "S1-T10" else ("unconfirmed" if r["cand"] == "S1-T12" else "explicit"),
             "comparator_raw": r["comp_raw"], "comparator_normalized": r["comp"],
+            "threshold_usable": 0,
             "quote": r["quote"], "pdf_page": 8, "printed_page": 5,
             "table_or_section": "附录 B（资料性）表 B.1 水稻主要病虫害、防治时期与防治指标",
             "boundary_note": r["boundary"], "review_flags": r["flags"], "conflict_with": r.get("conflict", ""),
             "confidence": "high_transcription_ai_from_render" if r["value_low"] is not None else "listing_only",
-            "review_status": "needs_human_confirm",
+            "review_status": "needs_review",
         })
     return out
 
@@ -217,19 +224,22 @@ def s4_records():
             "pest_name": "" if pid is None else ["Rice planthopper", "Rice Leaf Roller", "Striped rice borer", "Armyworm",
                                                   "Bollworm", "Meadow borer", "Athetis lepigone", "Spodoptera litura",
                                                   "Spodoptera exigua", "Stem borer"][pid],
-            "pest_name_zh": r["pest"], "in_pest24": "no" if pid is None else "yes",
+            "pest_name_zh": r["pest"],
+            "pest_species": r["pest"], "pest_species_status": "group" if r["pest"] == "稻飞虱" else "exact",
+            "in_pest24": "no" if pid is None else "yes",
             "crop": "rice", "region": "全国（S4 2025 方案；分稻区适用，江苏主体属长江中下游单季稻区、北部属黄淮稻区）",
             "growth_stage": r["stage"], "variety_type": "",
             "survey_method_raw": r["survey_raw"], "survey_method": r["survey_method"],
             "metric_raw": r["metric_raw"], "metric": r["metric"],
             "value_low": r["value_low"], "value_high": "" if r["value_high"] is None else r["value_high"],
-            "value_raw": vraw, "unit_raw": r["unit_raw"], "unit": r["unit"],
+            "value_raw": vraw, "unit_raw": r["unit_raw"], "unit": r["unit"], "unit_status": "explicit",
             "comparator_raw": r["comp_raw"], "comparator_normalized": r["comp"],
+            "threshold_usable": 0,
             "quote": r["quote"], "pdf_page": quote_page, "printed_page": quote_page,
             "table_or_section": r["section"] + "（" + p["candidate_id"] + "）",
             "boundary_note": r["boundary"], "review_flags": r["flags"], "conflict_with": r.get("conflict", ""),
             "confidence": "exact_text_layer",
-            "review_status": "needs_human_confirm",
+            "review_status": "needs_review",
         })
     return out
 

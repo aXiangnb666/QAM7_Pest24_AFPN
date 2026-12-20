@@ -86,3 +86,29 @@
 6. 冻结 `cases_v1.json`，再开发 Retriever/Editor/Validator。
 
 约束：不启动 GPU 服务器；不改动已封存的检测实验。
+
+## D9. 审核意见落地（2026-12-20 17:52，替代 D6 的靶标映射部分并收紧 D5 阈值部分）
+
+**审核结论**：Schema v2 原则通过、按约束冻结；阈值来源 S1 + S2，S4 仅背景；比较符号不得统一填 `>=`；靶标采用两层映射；S1 转录待原页抽查。在语义审核通过前**不冻结 corpus_v1.0、不生成 50 个正式案例、不建正式 SQLite**。
+
+1. **Schema 约束**
+   - `thresholds.review_status` ∈ `needs_review | approved | rejected`，默认 `needs_review`；新增 `threshold_usable INTEGER DEFAULT 0`。CHECK 强制：`usable=1` 必须 `approved` 且 `comparator_normalized` 非空（`>=,>,<=,<,==,range`）、`value_low` 非空、`unit_status='explicit'`（range 还要 `value_high`）。未审核行不可用于自动判定。
+   - `thresholds.comparator_normalized` 只允许 NULL 或显式词表，**无比较词保持 NULL**，不允许 `''` 或猜 `>=`。新增 `unit_status`（`explicit | inferred | unconfirmed`）、`pest_species / pest_species_status`。
+   - `products`：`reg_no` 主键唯一；`active_ingredient` 单剂单成分；`phi_status='ok' <=> phi_days NOT NULL` 等 CHECK 不放宽；v1 迁移行默认 `missing_evidence`。
+   - `product_uses`：`reg_no` 外键；保留 raw 字段；`source_id + source_sha256`；两层映射列（见第 4 条）与一致性 CHECK。
+   - `passages`：稳定 `passage_id` + `text_sha256`（长度 64）+ 页码区间 + `review_status`；`sources` 的 `file_sha256`/`source_type`/`evidence_level` 可追溯。
+   - `not_mentioned` / `parse_failed` / `missing_evidence` 三个状态语义独立，不互相替代。
+2. **阈值口径**
+   - S1（NY/T 4298—2023）与 S2 江苏/江阴作为正式阈值来源（江阴仅限江阴；S2 转载页暂缓激活）；
+   - S4 全部 11 条阈值候选仅进背景候选表，**不进入 thresholds 自动查询**；
+   - 案例必须显式绑定 `threshold_id`（不是 `pest_id`）；同一害虫允许存在多生育期/多调查方法/多品种阈值；
+   - S1（2023）与 S2（2024）不能按年份自动覆盖，须逐条比较地区、口径、生育期与指标语义。
+3. **比较符号**
+   - 达/达到 → `>=`；超过/大于 → `>`；低于 → `<`；不超过 → `<=`；区间（5%–6%）→ `range` 保留上下界；
+   - 仅列数值（如 S1 稻飞虱 500 头/百丛）→ `comparator=NULL`、`review_status=needs_review`、`threshold_usable=0`，待人工依据原文裁定。
+   - S1-T10“过 10000 头”：`comparator='>'` 仅作候选，`unit_status='inferred'`，`threshold_usable=0`，单位未由原文证实前不得用于判定。
+4. **两层靶标映射（替代 D6）**
+   - 第一层 `detect_class`（Pest24 检测类别）：稻飞虱→0（exact）、褐飞虱/灰飞虱/白背飞虱/飞虱→0（broad）、稻纵卷叶螟→1、三化螟→2、大螟→5、二化螟→9；螟虫→NULL/ambiguous；叶蝉等→unmapped。**仅用于检测类别关联**。
+   - 第二层 `target_normalized`（农业靶标）：褐飞虱/灰飞虱/白背飞虱/稻纵卷叶螟/三化螟/大螟/二化螟 为 exact；稻飞虱保留群体名 `稻飞虱`（group）；飞虱、螟虫为 ambiguous（NULL）；其余 unmapped（NULL）。
+   - 检测类 0 不意味着可用任一具体飞虱种的阈值、产品或抗性结论；抗性记录只能按具体种。
+5. **S1 转录待抽查**：原页已导出 `extraction/S1_S4/S1_p8_page.png`、`S1_p8_table.png` 供逐项对照；确认前 S1 候选全部 `needs_review / threshold_usable=0`。

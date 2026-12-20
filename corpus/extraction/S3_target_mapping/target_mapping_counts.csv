@@ -1,0 +1,9 @@
+﻿layer,status,uses_rows
+agricultural_target,unmapped,146
+agricultural_target,ambiguous,361
+agricultural_target,exact,1451
+agricultural_target,group,1166
+detection_class,unmapped,146
+detection_class,broad,347
+detection_class,exact,2612
+detection_class,ambiguous,19
