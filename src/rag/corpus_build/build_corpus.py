@@ -249,28 +249,48 @@ def build():
     use_rows = list(csv.DictReader(open(uses_csv, encoding="utf-8-sig")))
     inserted_uses, skipped_uses = 0, 0
     dup_keys = []
-    for u in use_rows:
+    seen = {}
+    dedup_retained, dedup_dropped = [], []
+    uses_csv_sha = sha256_file(uses_csv)
+    for line_no, u in enumerate(use_rows, start=2):  # CSV line number (header = line 1)
         gid = reg_to_id.get(u["reg_no"])
         dsha = detail_sha.get(gid) if gid else None
         if dsha is None:
             raise SystemExit(f"missing detail sha for {u['reg_no']}")
+        key = (u["reg_no"], u["crop_raw"], u["target_raw"], u["dose_raw"], u["method_raw"])
+        full_row = tuple(sorted(u.items()))
+        if key in seen:
+            kept = seen[key]
+            if tuple(sorted(kept["row"].items())) != full_row:
+                raise SystemExit(f"duplicate key with non-identical fields at line {line_no}: {key}")
+            skipped_uses += 1
+            dup_keys.append(f"{u['reg_no']}|{u['target_raw']}|{u['dose_raw']}|{u['method_raw']}")
+            dedup_dropped.append({
+                "csv_line": line_no, "row": u, "duplicate_of_csv_line": kept["csv_line"],
+                "duplicate_of_use_id": kept["use_id"],
+            })
+            log(f"drop identical duplicate product_use line {line_no} (kept line {kept['csv_line']}, use_id {kept['use_id']})")
+            continue
         vals = (
             u["reg_no"], u["crop_raw"], u["crop_normalized"], u["crop_status"],
             u["target_raw"], int(u["detect_class"]) if u["detect_class"] != "" else None,
             u["detect_class_status"], u["target_normalized"] or None, u["target_status"],
             u["dose_raw"], u["method_raw"], "S3_ICAMA_registry", dsha, ACCESS_DATE,
         )
-        try:
-            con.execute(
-                "INSERT INTO product_uses(reg_no,crop_raw,crop_normalized,crop_status,target_raw,detect_class,"
-                "detect_class_status,target_normalized,target_status,dose_raw,method_raw,source_id,source_sha256,"
-                "accessed_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)", vals)
-            inserted_uses += 1
-        except sqlite3.IntegrityError as e:
-            skipped_uses += 1
-            dup_keys.append(f"{u['reg_no']}|{u['target_raw']}|{u['dose_raw']}|{u['method_raw']}")
-            log(f"skip product_use duplicate/invalid {u['reg_no']} {u['target_raw']}: {e}")
-    log(f"product_uses csv={len(use_rows)} inserted={inserted_uses} skipped={skipped_uses}")
+        cur = con.execute(
+            "INSERT INTO product_uses(reg_no,crop_raw,crop_normalized,crop_status,target_raw,detect_class,"
+            "detect_class_status,target_normalized,target_status,dose_raw,method_raw,source_id,source_sha256,"
+            "accessed_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)", vals)
+        use_id = cur.lastrowid
+        seen[key] = {"csv_line": line_no, "use_id": use_id, "row": u}
+        inserted_uses += 1
+    # record retained rows only for keys that had duplicates (traceability)
+    for d in dedup_dropped:
+        kept = seen[(d["row"]["reg_no"], d["row"]["crop_raw"], d["row"]["target_raw"],
+                     d["row"]["dose_raw"], d["row"]["method_raw"])]
+        if not any(r["use_id"] == kept["use_id"] for r in dedup_retained):
+            dedup_retained.append({"csv_line": kept["csv_line"], "use_id": kept["use_id"], "row": kept["row"]})
+    log(f"product_uses csv={len(use_rows)} inserted={inserted_uses} skipped_identical_duplicates={skipped_uses}")
 
     # ---------- thresholds (S1 only; S4 & S2 deliberately excluded) ----------
     s1_cands = [json.loads(l) for l in open(os.path.join(S14, "S1_threshold_candidates.jsonl"), encoding="utf-8")]
@@ -362,8 +382,19 @@ def build():
             for s in sources
         ],
         "record_counts": valid["counts"],
-        "product_uses": {"source_rows": len(use_rows), "inserted": inserted_uses,
-                         "identical_duplicates_dropped": skipped_uses, "dropped_keys": dup_keys},
+        "product_uses": {
+            "source_rows": len(use_rows), "inserted": inserted_uses,
+            "identical_duplicates_dropped": skipped_uses, "dropped_keys": dup_keys,
+            "dedup": {
+                "rule": "drop a row only when every field is identical to an earlier row (same reg_no/crop_raw/target_raw/dose_raw/method_raw AND all other columns equal); first occurrence retained",
+                "key_fields": ["reg_no", "crop_raw", "target_raw", "dose_raw", "method_raw"],
+                "full_row_identity_checked": True,
+                "source_file": "corpus/extraction/S3_target_mapping/product_uses_v2_preview.csv",
+                "source_sha256": uses_csv_sha,
+                "source_rows": len(use_rows), "retained_rows": inserted_uses, "dropped_rows": skipped_uses,
+                "retained": dedup_retained, "dropped": dedup_dropped,
+            },
+        },
         "products": {"scope": "single_ingredient_only", "phi_status_counts": status_counts["phi"],
                      "max_uses_status_counts": status_counts["max_uses"],
                      "valid_until_iso": True, "review_status": "all needs_review (60-sample audit pending)"},

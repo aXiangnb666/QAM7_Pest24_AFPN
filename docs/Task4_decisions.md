@@ -138,3 +138,15 @@
    - S4 的 11 条阈值候选只在提取文件/背景 passages，**不在 thresholds 表**；`螟虫` 19 行保持 `detect_class=NULL, target_normalized=NULL, ambiguous`；`group` 仅 `稻飞虱`。
 3. **产品核验（60 条分层，AI 对照原始页面，非人工 GT）**：见 `corpus/audit/products_sample60_audit_report.md`。抽样驱动规则迭代 extract7→extract12 并全量重算：PHI ok 2542/2794（旧 2465 作废）、max_uses ok 2404/2794（旧 2352 作废）。最终样本自动核验：PHI 57/60、max_uses 53/60、剂量 72/73（1 条登记页原文为 `/`）、靶标 73/73、有效成分 60/60、登记状态 60/60；flagged 行复核后无错值，但 4 个字段实例的证据句经中文数字/同义表述归一，记为 `evidence_normalized_not_verbatim` 规则待办；`dose_raw='/'` 全库 41/3121 原样保留。
 4. **未变更闸门**：T10（单位未确认）、T11（区间语义）、T06–T09（比较符缺失）继续阻塞案例冻结；未冻结 corpus_v1.0、未生成 cases_v1、未启动三智能体；检测侧封存不变。
+
+## D12. Corpus v0.1 验收记录与阶段边界（2026-12-20 18:09）
+
+**验收结论（原文口径）**：`Corpus v0.1 technical build validation: PASS. Product-field sample audit: AI-assisted review completed, pending human sign-off. Not frozen as corpus_v1.0.`
+记录文件：`corpus/ACCEPTANCE_v0.1.md`。
+
+1. **版本概念分离**：`schema_v2`（结构版本，已冻结用于 v0.1）／`corpus_v0.1`（已构建、技术校验通过）／`corpus_v1.0`（人工审核 + 阈值语义裁定后的正式语料，**未冻结**）。SQLite 可查询不等于可标 v1.0。
+2. **产品抽样证据分层**：自动抽取结果 → AI 辅助页面核对（57/60、53/60 为**自动核验通过数**，不是最终准确率）→ 人工最终签字（未完成）。人工签字表 `corpus/audit/products_sample60_human_signoff_sheet.csv`。**“AI 复核 0 错值”不等于准确率 100%。**
+3. **G2 规则**：`resistance` 为空 ⇒ Validator 对 G2 输出 `unknown`；不得转成 `not_resistant` 或 `not_reported`；不得以“无记录/无抗性”为由允许推荐具体农药产品。`not_reported` 仍须地区+年份覆盖依据（D2/D3）。
+4. **S4 化学背景隔离**：`passages.role` 中 `chemical_background`（20 条）只解释政策/策略背景，**不得充当正式阈值、产品登记依据或施药剂量依据**；Retriever 必须按 role 过滤，`nonchemical/background/resistance_background` 各自隔离。
+5. **去重追溯**：`manifest.json → product_uses.dedup` 记录规则（完整字段全部相同才去重，不是仅 reg_no）、保留记录（csv_line/use_id/row）、被排除记录（duplicate_of）、源文件及 SHA256；3124→3121 可确定性复现。
+6. **阶段顺序**：阶段 A 收尾（人工签字 + manifest 去重复核）→ 阶段 B 阈值语义裁定（T10 单位、T11 区间语义、T06–T09 比较符、复核 T01–T05 条件完整性）→ 阶段 C 50 案例设计（显式绑定 `threshold_id`、拒答案例）→ 冻结 `cases_v1.json` → 三智能体。**当前不启动阶段 C/三智能体，检测侧继续封存。**

@@ -1,14 +1,14 @@
-[18:06:19] build start 2026-12-20T18:06:19.525881+08:00 version=0.1.0
-[18:06:19] schema loaded: C:\Users\30251\Desktop\新建文件夹\毕设\QAM7\02_recommender\corpus\schema_v2.sql sha256=e773ecca22a42d70e66bcda3721d75cd2c64b81fca92bec6a557fdc3152b0142
-[18:06:20] raw page hashes: detail=2794 tag=2794
-[18:06:20] sources inserted: 5
-[18:06:20] records=2794 unique_list=2794 reg_to_id=2794
-[18:06:20] products inserted: 2794 phi_status={'ok': 2542, 'ambiguous': 64, 'not_mentioned': 185, 'parse_failed': 1, 'range': 2} max_uses_status={'ok': 2404, 'not_mentioned': 287, 'parse_failed': 53, 'ambiguous': 41, 'range': 9}
-[18:06:20] skip product_use duplicate/invalid PD20085477 稻纵卷叶螟: UNIQUE constraint failed: product_uses.reg_no, product_uses.crop_raw, product_uses.target_raw, product_uses.dose_raw, product_uses.method_raw
-[18:06:20] skip product_use duplicate/invalid PD20085783 稻纵卷叶螟: UNIQUE constraint failed: product_uses.reg_no, product_uses.crop_raw, product_uses.target_raw, product_uses.dose_raw, product_uses.method_raw
-[18:06:20] skip product_use duplicate/invalid PD20230677 稻纵卷叶螟: UNIQUE constraint failed: product_uses.reg_no, product_uses.crop_raw, product_uses.target_raw, product_uses.dose_raw, product_uses.method_raw
-[18:06:20] product_uses csv=3124 inserted=3121 skipped=3
-[18:06:20] thresholds inserted: 12 (S1); S2=0; S4=0 by policy
-[18:06:20] passages inserted: 40 (S4)
-[18:06:20] resistance rows: 0 (empty in v0.1; S4 C40 & S2 C-level statements not activated)
-[18:06:20] manifest written C:\Users\30251\Desktop\新建文件夹\毕设\QAM7\02_recommender\corpus\manifest.json
+[18:09:28] build start 2026-12-20T18:09:28.674489+08:00 version=0.1.0
+[18:09:28] schema loaded: C:\Users\30251\Desktop\新建文件夹\毕设\QAM7\02_recommender\corpus\schema_v2.sql sha256=e773ecca22a42d70e66bcda3721d75cd2c64b81fca92bec6a557fdc3152b0142
+[18:09:29] raw page hashes: detail=2794 tag=2794
+[18:09:29] sources inserted: 5
+[18:09:29] records=2794 unique_list=2794 reg_to_id=2794
+[18:09:29] products inserted: 2794 phi_status={'ok': 2542, 'ambiguous': 64, 'not_mentioned': 185, 'parse_failed': 1, 'range': 2} max_uses_status={'ok': 2404, 'not_mentioned': 287, 'parse_failed': 53, 'ambiguous': 41, 'range': 9}
+[18:09:29] drop identical duplicate product_use line 568 (kept line 567, use_id 566)
+[18:09:29] drop identical duplicate product_use line 591 (kept line 590, use_id 588)
+[18:09:29] drop identical duplicate product_use line 2602 (kept line 2601, use_id 2598)
+[18:09:29] product_uses csv=3124 inserted=3121 skipped_identical_duplicates=3
+[18:09:29] thresholds inserted: 12 (S1); S2=0; S4=0 by policy
+[18:09:29] passages inserted: 40 (S4)
+[18:09:29] resistance rows: 0 (empty in v0.1; S4 C40 & S2 C-level statements not activated)
+[18:09:29] manifest written C:\Users\30251\Desktop\新建文件夹\毕设\QAM7\02_recommender\corpus\manifest.json

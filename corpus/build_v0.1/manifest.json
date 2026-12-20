@@ -1,7 +1,7 @@
 {
   "corpus_version": "corpus_v0.1-build-acceptance",
   "status": "built; thresholds NOT activated; cases NOT frozen",
-  "built_at": "2026-12-20T18:06:19+08:00",
+  "built_at": "2026-12-20T18:09:28+08:00",
   "access_date": "2026-12-20",
   "schema": {
     "version": "v2",
@@ -11,7 +11,7 @@
   "builder": {
     "script": "code/corpus_build/build_corpus.py",
     "version": "0.1.0",
-    "sha256": "39f43cd06688f3855d549f6e8efba51ba95a9717e79b50537c18b1e9b41d8305"
+    "sha256": "a510958635f6fd0b467ea2d0b2d8646fa63eadde6a2b5b605b0c9c88818bbda4"
   },
   "sqlite": {
     "file": "qam7_corpus.sqlite",
@@ -86,7 +86,132 @@
       "PD20085477|稻纵卷叶螟|20-40克/亩|喷雾",
       "PD20085783|稻纵卷叶螟|30-40毫升/亩|喷雾",
       "PD20230677|稻纵卷叶螟|5-7毫升/亩|喷雾"
-    ]
+    ],
+    "dedup": {
+      "rule": "drop a row only when every field is identical to an earlier row (same reg_no/crop_raw/target_raw/dose_raw/method_raw AND all other columns equal); first occurrence retained",
+      "key_fields": [
+        "reg_no",
+        "crop_raw",
+        "target_raw",
+        "dose_raw",
+        "method_raw"
+      ],
+      "full_row_identity_checked": true,
+      "source_file": "corpus/extraction/S3_target_mapping/product_uses_v2_preview.csv",
+      "source_sha256": "fa6befdf39a956bd9986f529a31b30e5b72f9b16d8a29bb433535ab156555640",
+      "source_rows": 3124,
+      "retained_rows": 3121,
+      "dropped_rows": 3,
+      "retained": [
+        {
+          "csv_line": 567,
+          "use_id": 566,
+          "row": {
+            "reg_no": "PD20085477",
+            "crop_raw": "水稻",
+            "crop_normalized": "rice",
+            "crop_status": "exact",
+            "target_raw": "稻纵卷叶螟",
+            "detect_class": "1",
+            "detect_class_status": "exact",
+            "target_normalized": "稻纵卷叶螟",
+            "target_status": "exact",
+            "dose_raw": "20-40克/亩",
+            "method_raw": "喷雾"
+          }
+        },
+        {
+          "csv_line": 590,
+          "use_id": 588,
+          "row": {
+            "reg_no": "PD20085783",
+            "crop_raw": "水稻",
+            "crop_normalized": "rice",
+            "crop_status": "exact",
+            "target_raw": "稻纵卷叶螟",
+            "detect_class": "1",
+            "detect_class_status": "exact",
+            "target_normalized": "稻纵卷叶螟",
+            "target_status": "exact",
+            "dose_raw": "30-40毫升/亩",
+            "method_raw": "喷雾"
+          }
+        },
+        {
+          "csv_line": 2601,
+          "use_id": 2598,
+          "row": {
+            "reg_no": "PD20230677",
+            "crop_raw": "水稻",
+            "crop_normalized": "rice",
+            "crop_status": "exact",
+            "target_raw": "稻纵卷叶螟",
+            "detect_class": "1",
+            "detect_class_status": "exact",
+            "target_normalized": "稻纵卷叶螟",
+            "target_status": "exact",
+            "dose_raw": "5-7毫升/亩",
+            "method_raw": "喷雾"
+          }
+        }
+      ],
+      "dropped": [
+        {
+          "csv_line": 568,
+          "row": {
+            "reg_no": "PD20085477",
+            "crop_raw": "水稻",
+            "crop_normalized": "rice",
+            "crop_status": "exact",
+            "target_raw": "稻纵卷叶螟",
+            "detect_class": "1",
+            "detect_class_status": "exact",
+            "target_normalized": "稻纵卷叶螟",
+            "target_status": "exact",
+            "dose_raw": "20-40克/亩",
+            "method_raw": "喷雾"
+          },
+          "duplicate_of_csv_line": 567,
+          "duplicate_of_use_id": 566
+        },
+        {
+          "csv_line": 591,
+          "row": {
+            "reg_no": "PD20085783",
+            "crop_raw": "水稻",
+            "crop_normalized": "rice",
+            "crop_status": "exact",
+            "target_raw": "稻纵卷叶螟",
+            "detect_class": "1",
+            "detect_class_status": "exact",
+            "target_normalized": "稻纵卷叶螟",
+            "target_status": "exact",
+            "dose_raw": "30-40毫升/亩",
+            "method_raw": "喷雾"
+          },
+          "duplicate_of_csv_line": 590,
+          "duplicate_of_use_id": 588
+        },
+        {
+          "csv_line": 2602,
+          "row": {
+            "reg_no": "PD20230677",
+            "crop_raw": "水稻",
+            "crop_normalized": "rice",
+            "crop_status": "exact",
+            "target_raw": "稻纵卷叶螟",
+            "detect_class": "1",
+            "detect_class_status": "exact",
+            "target_normalized": "稻纵卷叶螟",
+            "target_status": "exact",
+            "dose_raw": "5-7毫升/亩",
+            "method_raw": "喷雾"
+          },
+          "duplicate_of_csv_line": 2601,
+          "duplicate_of_use_id": 2598
+        }
+      ]
+    }
   },
   "products": {
     "scope": "single_ingredient_only",

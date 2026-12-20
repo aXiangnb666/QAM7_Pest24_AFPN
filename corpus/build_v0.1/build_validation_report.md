@@ -1,6 +1,6 @@
 # Corpus v0.1 建库校验报告
 
-- 构建时间：2026-12-20T18:06:19+08:00
+- 构建时间：2026-12-20T18:09:28+08:00
 - Schema：v2（`schema_v2.sql`，sha256 `e773ecca22a42d70e66bcda3721d75cd2c64b81fca92bec6a557fdc3152b0142`）
 - SQLite：`qam7_corpus.sqlite`（sha256 `4ae066284eea8c58636dcafd506b15e08cda409b0fef3e57f39dd9306197a151`，3010560 B）
 - 校验：`integrity_check=ok`，`foreign_key_check=ok`，v1→v2 迁移测试 `ok`
