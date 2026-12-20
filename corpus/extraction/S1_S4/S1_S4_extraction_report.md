@@ -109,3 +109,14 @@
 4. S1 原页供审：`S1_p8_page.png`（PDF p.8，300 dpi 整页）、`S1_p8_table.png`（表 B.1，420 dpi）。
 5. 阈值来源执行 S1+S2；S4 仅背景；S1 待原页抽查前不激活，故 `thresholds` 中目前没有任何 `threshold_usable=1` 行。
 6. 未冻结 corpus_v1.0，未生成 cases_v1，未建正式 SQLite。
+
+## 7. 原页核对后修正（2026-12-20 17:56）
+
+- 核对结果：T01–T11 数值与原页一致；T12 listing_only 通过；所有行 `transcription_status=confirmed_by_reviewer_2026-12-20`；**全部仍 `review_status=needs_review`、`threshold_usable=0`**（未批量激活）。两层靶标映射通过。
+- 修正内容（已重生成 CSV/JSONL）：
+  - T06–T08 备注改为“原文仅列数值，无显式比较词；comparator_normalized=NULL；threshold_usable=0；等待补充适用判定依据”；不再写“惯例 ≥”。
+  - T09 同口径：保留 `value_low=50`、`个束尖/百丛`、`comparator_normalized=NULL`。
+  - T10：`comparator_raw='过'`、`comparator_normalized='>'`（原页明确为“过”，取消“过/达”歧义描述）；`unit_raw='头'`、`unit=NULL`、`unit_status='unconfirmed'`、`survey_method='unconfirmed'`、`metric='larvae_count_unit_unconfirmed'`、`threshold_usable=0`。
+  - T11：保留区间 10–15%（`value_low=10, value_high=15`），`comparator_normalized='>='` 仅作候选，加 `range_semantics_pending;comparator_candidate` 标记与备注：不得按 value_low=10 单边界自动判定，触发语义待裁定。
+  - T05 备注明确“阈值与物候条件同时满足”，不可只判数量。
+- 下一步：补 S2 原件/证据等级，再建 SQLite 与 manifest；T10 单位与 T11 区间语义须在 cases_v1 设计与激活前裁定。
