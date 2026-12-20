@@ -158,7 +158,9 @@ docs/P2_experiment_log.md        full detection-side experiment log
 docs/Early-term_报告草稿.md       early-term report draft (Chinese)
 docs/Task4_plan.md               Task 4 (Retriever-Editor-Validator) architecture and corpus plan
 corpus/schema.sql                corpus schema: thresholds, products, resistance, passages, sources
+corpus/s3_icama/                 pilot ICAMA registration tables (2,794 single-active rice products) + QC report
 src/rag/llm_client.py            OpenAI-compatible LLM client (local server or API), logging + cache
+src/rag/corpus_build/            ICAMA crawl, label PHI/max-use extraction, table rebuild scripts
 ```
 
 ## Reproducing
