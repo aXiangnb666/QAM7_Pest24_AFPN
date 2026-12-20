@@ -1,6 +1,6 @@
 --- schema.sql	2026-12-20 00:01:44.179580600 +0800
-+++ schema_v2.sql	2026-12-20 17:53:23.247050900 +0800
-@@ -1,79 +1,239 @@
++++ schema_v2.sql	2026-12-20 17:59:32.490709500 +0800
+@@ -1,79 +1,240 @@
 --- Task 4 corpus schema (SQLite). Four source types feed these tables.
 --- Everything that can be checked in code lives here; the LLM never computes it.
 +-- QAM7 Task 4 corpus schema v2 (SQLite) — REVISED DRAFT (2026-12-20, after review)
@@ -187,7 +187,7 @@
 +    survey_method  TEXT    NOT NULL,
 +    metric         TEXT    NOT NULL,
 +    value          REAL,                       -- v1 column kept; ranges use value_low/value_high
-+    unit           TEXT    NOT NULL,
++    unit           TEXT,                       -- NULL when unit_status != 'explicit'
 +    year           INTEGER NOT NULL,
 +    source_id      TEXT    NOT NULL REFERENCES sources(source_id),
 +    quote          TEXT,
@@ -221,7 +221,8 @@
 +              AND unit_status = 'explicit'
 +              AND (comparator_normalized <> 'range' OR value_high IS NOT NULL)
 +          ) ),
-+    CHECK ( quote_sha256 IS NULL OR length(quote_sha256) = 64 )
++    CHECK ( quote_sha256 IS NULL OR length(quote_sha256) = 64 ),
++    CHECK ( (unit_status = 'explicit') = (unit IS NOT NULL) )
 +);
 +
 +-- ---------------------------------------------------------------------------

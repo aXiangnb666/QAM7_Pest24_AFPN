@@ -1,0 +1,22 @@
+integrity_check = ok
+foreign_key_check rows = 0
+count sources = 5
+count products = 2794
+count product_uses = 3121
+count thresholds = 12
+count passages = 40
+count resistance = 0
+products_pilot.csv rows = 2794
+products key-field mismatches vs CSV = 0
+thresholds mismatches vs S1 JSONL = 0
+thresholds usable rows = 0
+thresholds by source = [('S1_NYT4298_2023', 12)]
+thresholds comparator distribution = [('NULL', 8), ('>', 1), ('>=', 3)]
+T10 row = (10, '稻纵卷叶螟', '>', 10000.0, None, 'unconfirmed', 0)
+passages mismatches vs S4 JSONL = 0
+product_uses preview rows=3124 distinct=3121 db=3121
+distinct products in product_uses = 2794
+target_status = [('ambiguous', 361), ('exact', 1448), ('group', 1166), ('unmapped', 146)]
+螟虫 rows = [('螟虫', None, None, 'ambiguous', 19)]
+S4 threshold candidates=11; matched in thresholds table=0
+ALL CROSSCHECKS PASSED

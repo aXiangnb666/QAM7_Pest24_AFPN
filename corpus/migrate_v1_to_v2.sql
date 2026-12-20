@@ -79,7 +79,7 @@ CREATE TABLE thresholds_v2 (
     survey_method  TEXT    NOT NULL,
     metric         TEXT    NOT NULL,
     value          REAL,
-    unit           TEXT    NOT NULL,
+    unit           TEXT,                       -- NULL when unit_status != 'explicit'
     year           INTEGER NOT NULL,
     source_id      TEXT    NOT NULL REFERENCES sources(source_id),
     quote          TEXT,
@@ -113,7 +113,8 @@ CREATE TABLE thresholds_v2 (
               AND unit_status = 'explicit'
               AND (comparator_normalized <> 'range' OR value_high IS NOT NULL)
           ) ),
-    CHECK ( quote_sha256 IS NULL OR length(quote_sha256) = 64 )
+    CHECK ( quote_sha256 IS NULL OR length(quote_sha256) = 64 ),
+    CHECK ( (unit_status = 'explicit') = (unit IS NOT NULL) )
 );
 INSERT INTO thresholds_v2 (
     threshold_id, threshold_type, pest_id, pest_name, pest_species, pest_species_status,

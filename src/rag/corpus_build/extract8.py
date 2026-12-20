@@ -112,10 +112,11 @@ def extract_rice_label(sections, uses):
         for s in _sents(block):
             n_tian = len(NUM_TIAN.findall(s)); n_ci = len(NUM_CI.findall(s))
             has_sec = "安全间隔" in s
+            has_sec_blk = "安全间隔" in block
             has_harv = ("收获" in s) or ("采收" in s)
             region = ("南方" in s and "北方" in s)
             # ---- PHI ----
-            if has_sec or (has_harv and "间隔" in s):
+            if has_sec or has_sec_blk or (has_harv and "间隔" in s):
                 pos = _positional_map(s, "phi", other_crops) if "分别" in s else None
                 if isinstance(pos, tuple):
                     phi_rice.append(pos)
@@ -123,8 +124,8 @@ def extract_rice_label(sections, uses):
                 elif pos == "other":
                     pass
                 else:
-                    colon_map = has_sec and any(k in s for k in ("安全间隔期：", "安全间隔期:", "安全间隔期为：", "安全间隔期为:", "安全间隔期分别为", "分别"))
-                    mapping = colon_map or (n_tian >= 2 and "分别" in s)
+                    colon_map = has_sec and (n_tian >= 2) and any(k in s for k in ("安全间隔期：", "安全间隔期:", "安全间隔期为：", "安全间隔期为:", "安全间隔期分别为", "分别"))
+                    mapping = ("分别" in s) or colon_map
                     prev_end = 0
                     for m in NUM_TIAN.finditer(s):
                         a, b = m.start(), m.end()
@@ -136,9 +137,11 @@ def extract_rice_label(sections, uses):
                         ctx_after = s[b:min(len(s), b+8)]
                         local_phi = ("安全间隔" in ctx_before) or ("收获" in ctx_before) or ("采收" in ctx_before) \
                                     or ("间隔" in ctx_before and ("收获" in ctx_after or "采收" in ctx_after))
-                        if not (colon_map or region or local_phi): continue
+                        pre_rice = has_sec_blk and bool(re.search(
+                            r"(?:水稻|稻飞虱|稻纵卷叶螟|二化螟|三化螟|大螟)[^0-9，。；;：:]{0,4}$", ctx_before[-16:]))
+                        if not (colon_map or region or local_phi or pre_rice): continue
                         pair = (int(m.group(1)), int(m.group(2)) if m.group(2) else None)
-                        cls = _classify(block, s, seg, other_crops, mapping or region)
+                        cls = _classify(block, s, seg, other_crops, mapping)
                         if cls == "rice":
                             phi_rice.append(pair)
                             if s not in phi_sents: phi_sents.append(s)
@@ -152,13 +155,14 @@ def extract_rice_label(sections, uses):
                     pass
                 else:
                     colon_map = any(k in s for k in ("使用次数：", "使用次数:", "次数：", "次数:", "分别"))
-                    mapping = colon_map or n_ci >= 2
+                    mapping = colon_map
                     prev_end = 0
                     for m in NUM_CI.finditer(s):
                         a, b = m.start(), m.end()
                         seg = s[prev_end:a] if prev_end else s[:a]; prev_end = b
                         win = s[max(0, a-20):a]
                         if APP_INT.search(win): continue
+                        if re.search(r"(?:最后|第)\s*$", win[-6:]): continue
                         if ("间隔" in win) and not ("最多" in win.split("间隔")[-1]): continue
                         pair = (int(m.group(1)), int(m.group(2)) if m.group(2) else None)
                         if _classify(block, s, seg, other_crops, mapping) == "rice":

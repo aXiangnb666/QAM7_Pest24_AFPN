@@ -15,7 +15,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from extract7 import extract_rice_label  # noqa: E402
+from extract12 import extract_rice_label  # noqa: E402
 
 _cands = [
     os.environ.get("S3_DIR", ""),

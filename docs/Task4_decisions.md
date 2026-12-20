@@ -129,3 +129,12 @@
 | T12 | NULL | 大螟仅列名，无独立数值阈值 |
 
 实现要求（已写入 D9/映射表）：即使 `target_status=group`（稻飞虱），也不能自动匹配褐飞虱/灰飞虱/白背飞虱的专属登记用途；检测类 0 只作调查提示，不能直接触发具体虫种阈值判断。
+
+## D11. Corpus v0.1 建库与产品字段核验（2026-12-20 18:06）
+
+1. **S2 来源**：2024 江苏趋势原件在省农业农村厅等官方域名检索未获（记录见 `corpus/extraction/S2/S2_source_review.md`），保留 `repost/C`，不升级；江阴第 11 期为官方原件 `original/A`，`region=Jiangyin` 仅限江阴。两份 S2 均无数值防治指标 → `thresholds` 中 S2 行数 = 0；S2 转载页的 2023 年抗性表述仅作候选，不写入 `resistance`（v0.1 为空）。
+2. **建库**：`build_corpus.py` 生成 `corpus/qam7_corpus.sqlite`、`manifest.json`、`build_log.txt`、`build_validation_report.md`；`validate_corpus.py` 交叉校验写入 `crosscheck_v0.1.txt`，全部通过（integrity ok、外键 0、计数/关键字段与 CSV/JSONL 一致）。
+   - 行数：sources 5、products 2794、product_uses 3121（源 CSV 3124，去掉 3 行完全相同的重复：PD20085477/PD20085783/PD20230677）、thresholds 12（仅 S1，全部 `needs_review`、`usable=0`）、passages 40（仅 S4）、resistance 0。
+   - S4 的 11 条阈值候选只在提取文件/背景 passages，**不在 thresholds 表**；`螟虫` 19 行保持 `detect_class=NULL, target_normalized=NULL, ambiguous`；`group` 仅 `稻飞虱`。
+3. **产品核验（60 条分层，AI 对照原始页面，非人工 GT）**：见 `corpus/audit/products_sample60_audit_report.md`。抽样驱动规则迭代 extract7→extract12 并全量重算：PHI ok 2542/2794（旧 2465 作废）、max_uses ok 2404/2794（旧 2352 作废）。最终样本自动核验：PHI 57/60、max_uses 53/60、剂量 72/73（1 条登记页原文为 `/`）、靶标 73/73、有效成分 60/60、登记状态 60/60；flagged 行复核后无错值，但 4 个字段实例的证据句经中文数字/同义表述归一，记为 `evidence_normalized_not_verbatim` 规则待办；`dose_raw='/'` 全库 41/3121 原样保留。
+4. **未变更闸门**：T10（单位未确认）、T11（区间语义）、T06–T09（比较符缺失）继续阻塞案例冻结；未冻结 corpus_v1.0、未生成 cases_v1、未启动三智能体；检测侧封存不变。

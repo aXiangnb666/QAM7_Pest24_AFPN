@@ -154,7 +154,7 @@ CREATE TABLE IF NOT EXISTS thresholds (
     survey_method  TEXT    NOT NULL,
     metric         TEXT    NOT NULL,
     value          REAL,                       -- v1 column kept; ranges use value_low/value_high
-    unit           TEXT    NOT NULL,
+    unit           TEXT,                       -- NULL when unit_status != 'explicit'
     year           INTEGER NOT NULL,
     source_id      TEXT    NOT NULL REFERENCES sources(source_id),
     quote          TEXT,
@@ -188,7 +188,8 @@ CREATE TABLE IF NOT EXISTS thresholds (
               AND unit_status = 'explicit'
               AND (comparator_normalized <> 'range' OR value_high IS NOT NULL)
           ) ),
-    CHECK ( quote_sha256 IS NULL OR length(quote_sha256) = 64 )
+    CHECK ( quote_sha256 IS NULL OR length(quote_sha256) = 64 ),
+    CHECK ( (unit_status = 'explicit') = (unit IS NOT NULL) )
 );
 
 -- ---------------------------------------------------------------------------

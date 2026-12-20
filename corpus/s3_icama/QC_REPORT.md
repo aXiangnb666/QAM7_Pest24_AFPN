@@ -67,3 +67,18 @@
 | `lists/unique.json` | `401709db6a2dec84dcc916014ad404fa87b940ac8f2589a478877df8e3d9e124` |
 
 重跑：`python 02_recommender/code/corpus_build/make_s3_tables.py`（校验 label 一致性并重建两个 CSV）。抓取脚本：`code/corpus_build/{crawl_lists.py,crawl_details.py,s3_lib.py,list_parse.py}`，抽取脚本：`extract7.py`。
+
+---
+
+## 更新（2026-12-20 18:06，规则迭代 extract7 → extract12）
+
+依据 60 条分层核验发现，抽取规则迭代到 `extract12.py` 后**全量重算 2794 条**（未手工改任何抽样行）：
+
+| 字段 | ok | ambiguous | range | not_mentioned | parse_failed |
+|---|---:|---:|---:|---:|---:|
+| phi_status | 2542 | 64 | 2 | 185 | 1 |
+| max_uses_status | 2404 | 41 | 9 | 287 | 53 |
+
+- 旧统计（phi ok 2465/amb 45/range 2/not_found 282；max ok 2352/amb 53/range 9/not_found 380）作废；`not_found` 已按水稻语境拆为 `not_mentioned` / `parse_failed`（§4 旧表仅保留作历史）。
+- 新 SHA256：`records_final.jsonl.gz` 见 `sources/README.md` 更新行；`products_pilot.csv` 同步更新；`product_uses_pilot.csv` 未变。
+- 核验与错误类型见 `corpus/audit/products_sample60_audit_report.md`。
