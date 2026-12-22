@@ -54,3 +54,8 @@
 
 - S1 阈值语义审查完成（只读）：`corpus/audit/threshold_semantics/S1_threshold_semantic_audit.{csv,md}`；12 条全部建议保持 `threshold_usable=0`（T10 单位未证实、T11 区间语义未决、T06–T09 无显式比较词、T01–T03 区间/指标基数未明、T04 枯鞘率基数未明、T05 物候条件未结构化、T12 listing_only）。
 - 数据库未改（SQLite SHA256 `97bf547e…`）；未冻结 corpus_v1.0、未生成 cases_v1、未启动三智能体。S2 来源整理与阶段 C 仍待启动。
+
+## 阶段 B 后续：S2 来源证据与 T10/T11 外部证据（2026-12-22，只读）
+
+- S2：江苏趋势原件仍未取得，两处转载（enongzi、jsppa）正文高度一致但维持 repost/C；江阴维持 original/A（Jiangyin）。见 `audit/S2_provenance/S2_provenance_audit.md`。
+- T10/T11：外部检索未找到对 NY/T 4298 的直接释义；T10 多篇官方/植保文件以「亩平/亩/每667m²」表述同一指标（强旁证，但非 S1 自身定义）；T11 外部口径不一致（10–15% 区间 vs 达10%触发 vs 10–20%）。见 `audit/threshold_semantics/T10_T11_external_evidence_search.md`。DB 未改，12 条阈值仍全部 `threshold_usable=0`；人工裁定前不激活。

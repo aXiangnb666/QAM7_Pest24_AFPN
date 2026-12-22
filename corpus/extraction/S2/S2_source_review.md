@@ -27,3 +27,7 @@
 - A：官方原始发布件/正式标准文本（江阴页面、S3 官网、S4 官方 PDF）；
 - B：官方汇编或官方存档复制件（S1 FAOLEX 存档标准文本）；
 - C：第三方转载/二次引用（S2 江苏趋势转载页）。
+
+## 5. 来源证据整理补充（2026-12-22）
+
+见 `corpus/audit/S2_provenance/S2_provenance_audit.md` 与 `S2_provenance_chain.csv`：江苏趋势原件仍未取得；enongzi（C1）与 jsppa（C2，快照 `corpus/audit/S2_provenance/jsppa_12309_2026-12-22.html`）两处转载核心段落 27/32 一致，但均为第三方站点，维持 repost/C 不升级；江阴维持 original/A、region=Jiangyin。DB 未改。
