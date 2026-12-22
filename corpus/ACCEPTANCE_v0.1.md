@@ -49,3 +49,8 @@
 - **产品字段抽样 v2**：王文杰 2026-12-22 签字；`products_sample60_human_signoff_sheet_v2.csv` 60 行六个人工字段均为 `Y`。重点意见：sample 43 标签原文空白、库值空且 `parse_failed` 正确；**sample 48 维持 `not_mentioned`**（“视虫情可用药 1-2 次”不视为每季最多使用次数）；**sample 53 维持 `not_mentioned`**（不将其他作物的安全间隔期迁移至水稻）；39/47/55/59 修订值认可。签字性质见 `SIGNOFF_RECORD.md`（认可 AI 辅助核验，非逐行人工重算）。
 - **三张映射表 v1.1**：审核通过（王文杰 2026-12-22）；42 行 `review_status=approved`；校验 45/45 PASS（`mappings/mapping_validation_report.md`）；未改数据库/Schema v2.1。
 - 未冻结 corpus_v1.0；T10/T11/T06–T09 阈值语义仍阻塞案例冻结；`thresholds` 仍全部 `usable=0`；未生成 cases_v1、未启动三智能体。
+
+## 阶段 B 进度（2026-12-22）
+
+- S1 阈值语义审查完成（只读）：`corpus/audit/threshold_semantics/S1_threshold_semantic_audit.{csv,md}`；12 条全部建议保持 `threshold_usable=0`（T10 单位未证实、T11 区间语义未决、T06–T09 无显式比较词、T01–T03 区间/指标基数未明、T04 枯鞘率基数未明、T05 物候条件未结构化、T12 listing_only）。
+- 数据库未改（SQLite SHA256 `97bf547e…`）；未冻结 corpus_v1.0、未生成 cases_v1、未启动三智能体。S2 来源整理与阶段 C 仍待启动。

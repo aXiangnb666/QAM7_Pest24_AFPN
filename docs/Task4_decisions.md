@@ -210,3 +210,19 @@
 2. **三张映射表 v1.1 审核通过**：42 行 `review_status` 全改为 `approved`（mapping_version=v1.1）；`validate_mappings.py` 45/45 PASS（报告同步更新）。未改数据库/Schema v2.1。
 3. **记录更新**：`ACCEPTANCE_v0.1.md` 产品字段抽样状态改为“已人工签字（2026-12-22）”；`products_sample60_audit_report.md` 与 `second_read_qwen_report.md` 的 48/53 待裁定项改为已裁定、维持 `not_mentioned`。
 4. **未变**：数据库 qam7_corpus.sqlite 未重建（SHA256 `97bf547e…`）；`thresholds` 12 条仍全部 `usable=0`；corpus_v1.0 未冻结；cases_v1 未生成；三智能体未启动；下一步仍是 T10/T11/T06–T09 阈值语义裁定。
+
+## D18. 阶段 B：S1 阈值语义审查（2026-12-22，只读）
+
+**范围**：按 D17 推进阶段 B，只做 S1 原文证据审查，不改数据库；产物 `corpus/audit/threshold_semantics/S1_threshold_semantic_audit.{csv,md}`，生成脚本 `code/corpus_build/make_s1_semantic_audit.py`。**12 条均不建议置 usable=1，DB 保持全 0（未改动，SHA256 `97bf547e…`）。**
+
+| 优先项 | 原文/问题 | 裁定 |
+|---|---|---|
+| T10 | 『穗期平均幼虫过 10 000 头』：『过』= > 确认；但本句只写『头』，无『每百丛』；S1 全文 9 页检索：百丛/束尖仅 p.8，正文无调查方法/单位定义，附录 B 为资料性且无脚注 | `unit_raw=头`、`unit=NULL`、`unit_status=unconfirmed`、`threshold_usable=0`；不得继承前句每百丛，不得按常见用法补全；找不到官方单位证据则永久不可用 |
+| T11 | 『当秧苗4叶～5叶，卷叶株率达10%～15%』：『达』后接区间；三种解释（≥10%/落入区间/随条件取值）原文均未支持；另稻蓟马非 Pest24 类 | 保留区间 10–15 与叶龄条件；不得按 value_low=10 单边界；`threshold_usable=0`；仅作非 24 类候选 |
+| T06–T09 | T06–T08 每百丛 500/1000/1500 头；T09 每百丛有 50 个束尖；表头『防治指标』但单元格均无显式比较词（『有』也是描述） | 全部保持 `comparator_normalized=NULL`、`threshold_usable=0`、`needs_review`；不得按惯例补 ≥；T06–T08 为群体稻飞虱阈值，不得下推具体种 |
+| T01–T03 | 区间无显式比较词；『枯鞘率』未注明株率/丛率（S4 明显区分枯鞘丛率/枯鞘株率）；T03 另有『二代』条件 | 不可用：比较词、区间语义、指标基数（+T03 世代条件）未决 |
+| T04 | 『枯鞘率达3.5%』：达→≥、单位 % 清楚；但枯鞘率株/丛基数未注明 | 不可用（唯一阻塞：指标基数口径） |
+| T05 | 『上代每公顷平均残留虫量7 500头以上，当代卵孵化盛期与水稻破口期相吻合』：≥、头/公顷清楚；物候条件必须 AND，但仅有文本未结构化 | 不可用（阻塞：条件结构化+联合判定；残留虫量调查口径未说明） |
+| T12 | 大螟仅列名，无数值 | listing_only，非阈值；生育期映射已标 non_threshold_context；排除 |
+
+**通用结论**：附录 B 是『资料性』附录，不是规范性条款；任何未显式写出的比较关系、单位、区间语义均不补全。激活前置：来源与原文复核 approved + comparator 显式且词表内 + unit explicit + 指标口径明确 + 条件可机器判定。未生成 cases_v1、未冻结 corpus_v1.0、未启动三智能体。

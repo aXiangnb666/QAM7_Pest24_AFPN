@@ -120,3 +120,7 @@
   - T11：保留区间 10–15%（`value_low=10, value_high=15`），`comparator_normalized='>='` 仅作候选，加 `range_semantics_pending;comparator_candidate` 标记与备注：不得按 value_low=10 单边界自动判定，触发语义待裁定。
   - T05 备注明确“阈值与物候条件同时满足”，不可只判数量。
 - 下一步：补 S2 原件/证据等级，再建 SQLite 与 manifest；T10 单位与 T11 区间语义须在 cases_v1 设计与激活前裁定。
+
+## 8. 阶段 B 语义审计（2026-12-22，只读）
+
+见 `corpus/audit/threshold_semantics/S1_threshold_semantic_audit.md` / `.csv`：12 条全部建议保持 `threshold_usable=0`；T10 单位证据不足（S1 全文无定义）、T11 区间触发语义未决、T06–T09 无显式比较词、T01–T03 区间/指标基数未明、T04 枯鞘率基数未明、T05 物候条件未结构化、T12 listing_only。数据库未改动。
