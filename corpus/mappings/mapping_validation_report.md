@@ -2,18 +2,18 @@
 
 - 数据源：`corpus/qam7_corpus.sqlite`（corpus v0.1 rev extract13）
 - 校验脚本：`code/corpus_build/validate_mappings.py`；本阶段**不修改数据库**，仅在 CSV 层验证。
-- 映射版本：`v1.1`（v1.0 的小修订：大螟物种代码、方法父子码与兑水喷雾独立代码、复合生育期拆分与 T12 隔离）；所有行 `review_status=pending_review`（待人工审核）。
+- 映射版本：`v1.1`（v1.0 的小修订：大螟物种代码、方法父子码与兑水喷雾独立代码、复合生育期拆分与 T12 隔离）；所有行 `review_status=approved`（人工签字：王文杰 2026-12-22，见 `corpus/audit/SIGNOFF_RECORD.md`）。
 
 ## 测试结果
 
 | 检查 | 结果 | 说明 |
 |---|---|---|
 | target: raw values unique | PASS | rows=18 |
-| target: mapping_version/review_status/evidence_source non-empty | PASS | versions=['v1.1'], review=['pending_review'] |
+| target: mapping_version/review_status/evidence_source non-empty | PASS | versions=['v1.1'], review=['approved'] |
 | method: raw values unique | PASS | rows=18 |
-| method: mapping_version/review_status/evidence_source non-empty | PASS | versions=['v1.1'], review=['pending_review'] |
+| method: mapping_version/review_status/evidence_source non-empty | PASS | versions=['v1.1'], review=['approved'] |
 | stage: raw values unique | PASS | rows=6 |
-| stage: mapping_version/review_status/evidence_source non-empty | PASS | versions=['v1.1'], review=['pending_review'] |
+| stage: mapping_version/review_status/evidence_source non-empty | PASS | versions=['v1.1'], review=['approved'] |
 | T1 target completeness | PASS | mapping=18 db=18 missing=[] extra=[] |
 | T1 method completeness | PASS | mapping=18 db=18 missing=[] extra=[] |
 | T1 stage completeness | PASS | mapping=6 db=6 missing=[] extra=[] |
@@ -109,6 +109,6 @@
 
 ## 说明
 
-- 本阶段不新增数据库列、不改 Schema v2.1；映射表在 CSV 层使用，待人工审核通过后再决定是否迁移。
-- `pending_review` 保留所有行；`ambiguous` / `unmapped` 的 raw 不参与具体虫种查询和推荐。
+- 本阶段不新增数据库列、不改 Schema v2.1；映射表在 CSV 层使用，已审核通过但尚未迁移数据库代码列。
+- 所有行 `review_status=approved`（2026-12-22）；`ambiguous` / `unmapped` 的 raw 不参与具体虫种查询和推荐。
 - `mapping_status` 词表：target=`exact|group|ambiguous|unmapped`；method=`exact|synonym|ambiguous|unmapped`；stage=`exact|composite|ambiguous|unmapped`。

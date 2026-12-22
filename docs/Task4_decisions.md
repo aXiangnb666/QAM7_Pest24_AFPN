@@ -203,3 +203,10 @@
 3. **生育期**：拆分 `分蘖及圆秆拔节期→tillering_to_round_stem_jointing_stage`（composite，T09）与 `分蘖-拔节期→tillering_to_jointing_stage`（composite，T12）；新增 `usage_scope`（`threshold_context` / `non_threshold_context`）与 `linked_threshold_ids`；T12 行 `non_threshold_context`，从有效阈值生育期映射集合排除。
 4. **校验**：`validate_mappings.py` 保留原 29 项并新增 T6/T7/T8 共 16 项，**45/45 PASS**；新增精确匹配隔离测试：有效阈值 stage 映射覆盖 11 条有数值阈值（id 1–11），T12 仅 1 条无值；`tillering_to_jointing_stage` 在有效集合中返回 0 条，`tillering_to_round_stem_jointing_stage` 仅返回 T09；两代码不共用。
 5. 映射表 `mapping_version=v1.1`，文件仍为 `corpus/mappings/{target,method,growth_stage}_mapping_v1.csv`；报告 `mapping_validation_report.md`、说明 `README.md` 同步更新。未改数据库，未冻结 corpus_v1.0。
+
+## D17. 人工签字与映射表批准（2026-12-22 14:45）
+
+1. **产品字段抽样 v2 人工签字完成**：王文杰 2026-12-22 签字；`corpus/audit/products_sample60_human_signoff_sheet_v2.csv` 60 行六个人工字段均为 Y；`SIGNOFF_RECORD.md` 记录签字性质（认可 AI 辅助核验 + 重点行确认，非逐行人工重算）。重点：sample 43 标签原文空白、库值空且 parse_failed 正确；**sample 48 维持 not_mentioned**（“视虫情可用药1-2次”不算每季最多使用次数）；**sample 53 维持 not_mentioned**（不将其他作物的安全间隔期迁移至水稻）；39/47/55/59 修订值认可；sample 4 剂量 `/` 按原文保留认可。
+2. **三张映射表 v1.1 审核通过**：42 行 `review_status` 全改为 `approved`（mapping_version=v1.1）；`validate_mappings.py` 45/45 PASS（报告同步更新）。未改数据库/Schema v2.1。
+3. **记录更新**：`ACCEPTANCE_v0.1.md` 产品字段抽样状态改为“已人工签字（2026-12-22）”；`products_sample60_audit_report.md` 与 `second_read_qwen_report.md` 的 48/53 待裁定项改为已裁定、维持 `not_mentioned`。
+4. **未变**：数据库 qam7_corpus.sqlite 未重建（SHA256 `97bf547e…`）；`thresholds` 12 条仍全部 `usable=0`；corpus_v1.0 未冻结；cases_v1 未生成；三智能体未启动；下一步仍是 T10/T11/T06–T09 阈值语义裁定。

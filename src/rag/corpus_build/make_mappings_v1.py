@@ -11,7 +11,7 @@ OUT = os.path.normpath(os.path.join(HERE, "..", "..", "corpus", "mappings"))
 os.makedirs(OUT, exist_ok=True)
 
 VER = "v1.1"
-REV = "pending_review"
+REV = "approved"
 EV_T = "S3_ICAMA_registry: product_uses.target_raw (snapshot 2026-12-20; corpus rev 2026-12-22)"
 EV_M = "S3_ICAMA_registry: product_uses.method_raw (snapshot 2026-12-20; corpus rev 2026-12-22)"
 EV_G = "S1_NYT4298_2023: thresholds.growth_stage (Table B.1, PDF p.8 / printed p.5); threshold_id links from corpus thresholds"
@@ -33,7 +33,7 @@ TARGETS = [
     ("稻瘿蚊", None, "unmapped", "", "unmapped", "", "", "", "not a Pest24 class; no species-level target evidence; keep unmapped"),
     ("褐飞虱", "brown_planthopper", "exact", "0", "broad", "Rice planthopper", "Brown planthopper", "Nilaparvata lugens", "detect class 0 is broad; agricultural target kept at species level"),
     ("大螟", "sesamia_inferens", "exact", "5", "exact", "Meadow borer", "Pink stem borer", "Sesamia inferens",
-     "stable species code based on 大螟 = Sesamia inferens (EPPO code SESAIN; common names pink borer/pink rice stem borer; ICAR-NBAIR 'pink stem borer'). Pest24 class 5 official label 'Meadow borer' is kept separately and is NOT asserted to be a synonym; row remains pending_review"),
+     "stable species code based on 大螟 = Sesamia inferens (EPPO code SESAIN; common names pink borer/pink rice stem borer; ICAR-NBAIR 'pink stem borer'). Pest24 class 5 official label 'Meadow borer' is kept separately and is NOT asserted to be a synonym; approved by human sign-off 2026-12-22"),
     ("潜叶蝇", None, "unmapped", "", "unmapped", "", "", "", "not a Pest24 class; no species-level target evidence; keep unmapped"),
     ("灰飞虱", "small_brown_planthopper", "exact", "0", "broad", "Rice planthopper", "Small brown planthopper", "Laodelphax striatellus", "detect class 0 is broad; agricultural target kept at species level"),
     ("稻蓟马", None, "unmapped", "", "unmapped", "", "", "", "not a Pest24 class; no species-level target evidence; keep unmapped"),

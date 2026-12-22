@@ -1,8 +1,8 @@
 # 产品字段 60 条分层抽样核验报告（Corpus v0.1，rev. 2026-12-22）
 
-日期：2026-12-22（rev）；初版 2026-12-20；核验对象：`corpus/qam7_corpus.sqlite`（Corpus v0.1，经 extract13 重建）；核验人：**WorkBuddy（AI 对照归档原始页面）**，不是人工 GT；逐行证据见 `products_sample60.csv`、`products_sample60_uses.csv`；人工签字表 **`products_sample60_human_signoff_sheet_v2.csv`**（v1 在 Excel 中打开被占用；v2 已按重建后的库值刷新 39/47/55/59 四行，**待签字**）。
+日期：2026-12-22（rev）；初版 2026-12-20；核验对象：`corpus/qam7_corpus.sqlite`（Corpus v0.1，经 extract13 重建）；核验人：**WorkBuddy（AI 对照归档原始页面）**，不是人工 GT；逐行证据见 `products_sample60.csv`、`products_sample60_uses.csv`；人工签字表 **`products_sample60_human_signoff_sheet_v2.csv`**（v1 在 Excel 中打开被占用；v2 已按重建后的库值刷新 39/47/55/59 四行，**已签字（王文杰 2026-12-22，见 `SIGNOFF_RECORD.md`）**）。
 
-**结论口径（重要）**：`Corpus v0.1 technical build validation: PASS (revalidated after extract13). Product-field sample audit: AI-assisted review completed, pending human sign-off. Not frozen as corpus_v1.0.` 本报告的 59/60、59/60 是**自动核验通过数**（AI 对照原始页面 + 规则复核），**不是最终字段准确率**；三层证据（自动抽取 → AI 辅助页面核对 → 人工最终签字）只有前两层完成。**不得把"AI 复核后 0 个错值"表述为 100% 准确。**
+**结论口径（重要）**：`Corpus v0.1 technical build validation: PASS (revalidated after extract13). Product-field sample audit: AI-assisted review completed and human sign-off recorded 2026-12-22 (sample 48/53 ruled not_mentioned). Not frozen as corpus_v1.0.` 本报告的 59/60、59/60 是**自动核验通过数**（AI 对照原始页面 + 规则复核），**不是最终字段准确率**；三层证据（自动抽取 → AI 辅助页面核对 → 人工最终签字）均已完成（人工签字 2026-12-22，认可 AI 辅助核验并记录 sample 48/53 裁定）。**不得把"AI 复核后 0 个错值"表述为 100% 准确。**
 
 ## 1. 抽样
 
@@ -20,7 +20,7 @@
 | 有效成分 | 产品 | 60 | 60/60 (100%) | 0 | — | 原始详情页有效成分行均为 1 行；`single_ingredient_only` 成立 |
 | 登记状态 | 产品 | 60 | 60/60 (100%) | 0 | — | `valid_until` 与原始详情页一致，`valid_at_access/expired_at_access` 正确 |
 
-**口径说明**：初版（extract12）的 57/60、53/60 作废。extract13 把"安全期、最后1次…收获前 X 天、单字作物名"等规则补齐并保留原文证据后，样本重算如下：PHI 与 max_uses 各 59/60 通过；未通过的 1 条是标签自身缺数字（parse_failed 正确）。人工签字前，本节结论仍仅为 AI 辅助复核。
+**口径说明**：初版（extract12）的 57/60、53/60 作废。extract13 把"安全期、最后1次…收获前 X 天、单字作物名"等规则补齐并保留原文证据后，样本重算如下：PHI 与 max_uses 各 59/60 通过；未通过的 1 条是标签自身缺数字（parse_failed 正确）。人工签字（2026-12-22）确认上述结果。
 
 人工重点复核清单（签字表逐行填写）：不同作物/季节是否有不同 PHI；储存期/收获期等语境是否混淆；最大使用次数对应每季/每年/其他周期；多个适用条件是否被错误合并。
 
@@ -50,15 +50,15 @@ v13 值/状态变化的 15 个产品（另 133 个产品仅 evidence 改为原�
 |---|---:|---|---|
 | `dose_registry_missing_slash` | 1/73（全库 41/3121 条用途行） | 登记详情页剂量栏原文为 `/`（无剂量） | `dose_raw` 原样保留；不得解释为"无限量" |
 | `complex_parse_failed` | 1（PD85121-27，标签自身缺数字） | 原文"安全间隔期为天，每季最多使用次" | 保持 `parse_failed`、不可用 |
-| `other_crop_generic_statement` | 1（PD85157-2："其他作物安全间隔期为7天…"） | 是否覆盖水稻需人工/登记整体裁定 | 保守 `not_mentioned`，不推断 |
-| `max_use_without_season_word` | 1（PD20084969："视虫情可用药1-2次"） | 有次数区间但未写"每季" | 保守 `not_mentioned`，列入待裁定 |
+| `other_crop_generic_statement` | 1（PD85157-2："其他作物安全间隔期为7天…"） | 人工已裁定 | **维持 `not_mentioned`**；不将其他作物的安全间隔期迁移至水稻 |
+| `max_use_without_season_word` | 1（PD20084969："视虫情可用药1-2次"） | 有次数区间但未写"每季" | 人工已裁定：**维持 `not_mentioned`** |
 
 `evidence_normalized_not_verbatim`：v13 改为从原文回填 evidence 后，60 条样本中不再出现（初版的 4 个字段实例已消除）。
 
 ## 5. 尚未解决的上游事项
 
 - 阈值 T10（单位未确认）、T11（区间触发语义）、T06–T09（无比较符）仍未激活；`thresholds` 全部 `usable=0`。
-- 本核验与第二遍 Qwen 重读均为 AI 辅助；**不等于人工 GT**。请人工在 `products_sample60_human_signoff_sheet_v2.csv` 上签字。
+- 本核验与第二遍 Qwen 重读均为 AI 辅助；人工签字已于 2026-12-22 完成（`SIGNOFF_RECORD.md`），签字意见：sample 48/53 维持 `not_mentioned`，sample 43 空白 parse_failed 正确，39/47/55/59 修订值认可。
 - 第二遍重读方法、剩余 24 条分歧裁定见 `second_read_qwen_report.md`、`second_read_qwen_compare.csv`、`second_read_qwen_adjudication.csv`。
 
 文件：`products_sample60.csv`（60 行，含库值、原始句子、判定）、`products_sample60_uses.csv`（73 行）、`products_sample60_human_signoff_sheet_v2.csv`、本报告、`second_read_qwen_*`。

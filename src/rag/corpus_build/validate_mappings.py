@@ -199,7 +199,7 @@ def main():
     lines = ["# 三张映射表校验报告（v1.1 修订，2026-12-22）", "",
              f"- 数据源：`corpus/qam7_corpus.sqlite`（corpus v0.1 rev extract13）",
              "- 校验脚本：`code/corpus_build/validate_mappings.py`；本阶段**不修改数据库**，仅在 CSV 层验证。",
-             "- 映射版本：`v1.1`（v1.0 的小修订：大螟物种代码、方法父子码与兑水喷雾独立代码、复合生育期拆分与 T12 隔离）；所有行 `review_status=pending_review`（待人工审核）。", "",
+             "- 映射版本：`v1.1`（v1.0 的小修订：大螟物种代码、方法父子码与兑水喷雾独立代码、复合生育期拆分与 T12 隔离）；所有行 `review_status=approved`（人工签字：王文杰 2026-12-22，见 `corpus/audit/SIGNOFF_RECORD.md`）。", "",
              "## 测试结果", "", "| 检查 | 结果 | 说明 |", "|---|---|---|"]
     for name, ok, detail in checks:
         lines.append(f"| {name} | {'PASS' if ok else 'FAIL'} | {detail} |")
@@ -226,8 +226,8 @@ def main():
               f"- `detect_class=0` 覆盖的 target_code：{sorted(class0)}；其中包含 NULL（`飞虱` ambiguous）→ detect_class 不能作为农业靶标 JOIN 键。",
               "- 生育期：`usage_scope='threshold_context'` 覆盖 11 条有数值阈值（threshold_id 1–11）；`non_threshold_context` 仅 T12（无 value_low），其代码 `tillering_to_jointing_stage` 不在有效阈值检索集合中；`tillering_to_round_stem_jointing_stage` 仅对应 T09。",
               "", "## 说明", "",
-              "- 本阶段不新增数据库列、不改 Schema v2.1；映射表在 CSV 层使用，待人工审核通过后再决定是否迁移。",
-              "- `pending_review` 保留所有行；`ambiguous` / `unmapped` 的 raw 不参与具体虫种查询和推荐。",
+              "- 本阶段不新增数据库列、不改 Schema v2.1；映射表在 CSV 层使用，已审核通过但尚未迁移数据库代码列。",
+              "- 所有行 `review_status=approved`（2026-12-22）；`ambiguous` / `unmapped` 的 raw 不参与具体虫种查询和推荐。",
               "- `mapping_status` 词表：target=`exact|group|ambiguous|unmapped`；method=`exact|synonym|ambiguous|unmapped`；stage=`exact|composite|ambiguous|unmapped`。"]
     open(REPORT, "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print("checks", len(checks), "passed", sum(x[1] for x in checks))
