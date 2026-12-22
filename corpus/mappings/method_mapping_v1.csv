@@ -1,0 +1,19 @@
+﻿method_raw,method_code,mapping_status,mapping_version,review_status,evidence_source,notes
+喷雾,spray,exact,v1.0,pending_review,S3_ICAMA_registry: product_uses.method_raw (snapshot 2026-12-20; corpus rev 2026-12-22),
+喷粉,dusting,exact,v1.0,pending_review,S3_ICAMA_registry: product_uses.method_raw (snapshot 2026-12-20; corpus rev 2026-12-22),
+撒施,broadcast,exact,v1.0,pending_review,S3_ICAMA_registry: product_uses.method_raw (snapshot 2026-12-20; corpus rev 2026-12-22),
+拌种,seed_dressing,exact,v1.0,pending_review,S3_ICAMA_registry: product_uses.method_raw (snapshot 2026-12-20; corpus rev 2026-12-22),
+超低容量喷雾,ultra_low_volume_spray,exact,v1.0,pending_review,S3_ICAMA_registry: product_uses.method_raw (snapshot 2026-12-20; corpus rev 2026-12-22),
+种子包衣,seed_coating,exact,v1.0,pending_review,S3_ICAMA_registry: product_uses.method_raw (snapshot 2026-12-20; corpus rev 2026-12-22),
+喷雾、泼浇,,ambiguous,v1.0,pending_review,S3_ICAMA_registry: product_uses.method_raw (snapshot 2026-12-20; corpus rev 2026-12-22),composite of spray + pouring/splashing; split into components before coding
+茎叶喷雾,foliar_spray,exact,v1.0,pending_review,S3_ICAMA_registry: product_uses.method_raw (snapshot 2026-12-20; corpus rev 2026-12-22),
+撒滴,,ambiguous,v1.0,pending_review,S3_ICAMA_registry: product_uses.method_raw (snapshot 2026-12-20; corpus rev 2026-12-22),rare wording; cannot be uniquely resolved to spray/broadcast/drench; keep ambiguous
+洒滴,,ambiguous,v1.0,pending_review,S3_ICAMA_registry: product_uses.method_raw (snapshot 2026-12-20; corpus rev 2026-12-22),rare wording; cannot be uniquely resolved to spray/broadcast/drench; keep ambiguous
+撒施（苗床）,broadcast,synonym,v1.0,pending_review,S3_ICAMA_registry: product_uses.method_raw (snapshot 2026-12-20; corpus rev 2026-12-22),nursery-bed broadcast; the nursery-bed restriction stays in raw only
+"喷雾,泼浇",,ambiguous,v1.0,pending_review,S3_ICAMA_registry: product_uses.method_raw (snapshot 2026-12-20; corpus rev 2026-12-22),composite of spray + pouring/splashing (ASCII comma variant); split before coding
+兑水喷雾,spray,synonym,v1.0,pending_review,S3_ICAMA_registry: product_uses.method_raw (snapshot 2026-12-20; corpus rev 2026-12-22),water-diluted spray
+浸种,seed_soaking,exact,v1.0,pending_review,S3_ICAMA_registry: product_uses.method_raw (snapshot 2026-12-20; corpus rev 2026-12-22),
+毒土法,toxic_soil_method,exact,v1.0,pending_review,S3_ICAMA_registry: product_uses.method_raw (snapshot 2026-12-20; corpus rev 2026-12-22),
+喷雾法,spray,synonym,v1.0,pending_review,S3_ICAMA_registry: product_uses.method_raw (snapshot 2026-12-20; corpus rev 2026-12-22),
+啧雾,spray,synonym,v1.0,pending_review,S3_ICAMA_registry: product_uses.method_raw (snapshot 2026-12-20; corpus rev 2026-12-22),typo of 喷雾 in source label
+/喷雾,spray,synonym,v1.0,pending_review,S3_ICAMA_registry: product_uses.method_raw (snapshot 2026-12-20; corpus rev 2026-12-22),leading slash artifact in source label

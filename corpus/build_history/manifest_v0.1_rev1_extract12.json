@@ -1,0 +1,309 @@
+{
+  "corpus_version": "corpus_v0.1-build-acceptance",
+  "status": "built; thresholds NOT activated; cases NOT frozen",
+  "built_at": "2026-12-20T18:09:28+08:00",
+  "access_date": "2026-12-20",
+  "schema": {
+    "version": "v2",
+    "file": "schema_v2.sql",
+    "sha256": "e773ecca22a42d70e66bcda3721d75cd2c64b81fca92bec6a557fdc3152b0142"
+  },
+  "builder": {
+    "script": "code/corpus_build/build_corpus.py",
+    "version": "0.1.0",
+    "sha256": "a510958635f6fd0b467ea2d0b2d8646fa63eadde6a2b5b605b0c9c88818bbda4"
+  },
+  "sqlite": {
+    "file": "qam7_corpus.sqlite",
+    "sha256": "4ae066284eea8c58636dcafd506b15e08cda409b0fef3e57f39dd9306197a151",
+    "size_bytes": 3010560
+  },
+  "sources": [
+    {
+      "source_id": "S1_NYT4298_2023",
+      "doc_title": "NY/T 4298-2023 气候智慧型农业 小麦-水稻生产技术规范",
+      "source_type": "original",
+      "evidence_level": "B",
+      "file_sha256": "64da040fe0a6df037cf4398d1235f7497c2ac6c9b4800e7bc867e42e3e7fba54",
+      "url": "https://faolex.fao.org/docs/pdf/chn220281.pdf",
+      "published_at": "2023-02-17",
+      "accessed_at": "2026-12-20"
+    },
+    {
+      "source_id": "S2_JiangsuPP_2024_trend",
+      "doc_title": "2024年水稻中后期主要病虫发生趋势及防治意见",
+      "source_type": "repost",
+      "evidence_level": "C",
+      "file_sha256": "210b50d012e66da24a2571ee22e8bf7a9b116188b4fd6e3a9d5f5ad0b4e0d42a",
+      "url": "https://www.enongzi.com/news/details?id=cd801b73-6284-4afc-9d89-e70b7b89e1fa",
+      "published_at": "2024-07-30",
+      "accessed_at": "2026-12-20"
+    },
+    {
+      "source_id": "S2_Jiangyin_2024_11",
+      "doc_title": "2024年第11期病虫情报（水稻大田第二次病虫总体防治意见）",
+      "source_type": "original",
+      "evidence_level": "A",
+      "file_sha256": "c4961c879ee957c7447d96af9d16e1095f996c3c260767ede6e5a21050637140",
+      "url": "https://www.jiangyin.gov.cn/doc/2024/08/09/1249041.shtml",
+      "published_at": "2024-08-09",
+      "accessed_at": "2026-12-20"
+    },
+    {
+      "source_id": "S3_ICAMA_registry",
+      "doc_title": "中国农药信息网农药登记数据（水稻登记产品子集：单剂、有效期内）",
+      "source_type": "original",
+      "evidence_level": "A",
+      "file_sha256": "3d35fa6a7c7bd030e102644b425c937e634f4ab7f63fe714826195b93c4b765f",
+      "url": "https://www.icama.cn/BasicdataSystem/pesticideRegistration/queryselect.do",
+      "published_at": null,
+      "accessed_at": "2026-12-20"
+    },
+    {
+      "source_id": "S4_NATESC_2025_rice",
+      "doc_title": "2025年水稻重大病虫害防控技术方案",
+      "source_type": "compilation",
+      "evidence_level": "A",
+      "file_sha256": "7ed61242c6da5b2fd35da14cc9c2087fc31e8ff4715f49192cba95b6e751ece6",
+      "url": "https://natesc.agri.cn/admin/UeditorUploadFiles/file/20250228/6387632546779101562331262.pdf",
+      "published_at": "2025-02-28",
+      "accessed_at": "2026-12-20"
+    }
+  ],
+  "record_counts": {
+    "sources": 5,
+    "products": 2794,
+    "product_uses": 3121,
+    "thresholds": 12,
+    "passages": 40,
+    "resistance": 0
+  },
+  "product_uses": {
+    "source_rows": 3124,
+    "inserted": 3121,
+    "identical_duplicates_dropped": 3,
+    "dropped_keys": [
+      "PD20085477|稻纵卷叶螟|20-40克/亩|喷雾",
+      "PD20085783|稻纵卷叶螟|30-40毫升/亩|喷雾",
+      "PD20230677|稻纵卷叶螟|5-7毫升/亩|喷雾"
+    ],
+    "dedup": {
+      "rule": "drop a row only when every field is identical to an earlier row (same reg_no/crop_raw/target_raw/dose_raw/method_raw AND all other columns equal); first occurrence retained",
+      "key_fields": [
+        "reg_no",
+        "crop_raw",
+        "target_raw",
+        "dose_raw",
+        "method_raw"
+      ],
+      "full_row_identity_checked": true,
+      "source_file": "corpus/extraction/S3_target_mapping/product_uses_v2_preview.csv",
+      "source_sha256": "fa6befdf39a956bd9986f529a31b30e5b72f9b16d8a29bb433535ab156555640",
+      "source_rows": 3124,
+      "retained_rows": 3121,
+      "dropped_rows": 3,
+      "retained": [
+        {
+          "csv_line": 567,
+          "use_id": 566,
+          "row": {
+            "reg_no": "PD20085477",
+            "crop_raw": "水稻",
+            "crop_normalized": "rice",
+            "crop_status": "exact",
+            "target_raw": "稻纵卷叶螟",
+            "detect_class": "1",
+            "detect_class_status": "exact",
+            "target_normalized": "稻纵卷叶螟",
+            "target_status": "exact",
+            "dose_raw": "20-40克/亩",
+            "method_raw": "喷雾"
+          }
+        },
+        {
+          "csv_line": 590,
+          "use_id": 588,
+          "row": {
+            "reg_no": "PD20085783",
+            "crop_raw": "水稻",
+            "crop_normalized": "rice",
+            "crop_status": "exact",
+            "target_raw": "稻纵卷叶螟",
+            "detect_class": "1",
+            "detect_class_status": "exact",
+            "target_normalized": "稻纵卷叶螟",
+            "target_status": "exact",
+            "dose_raw": "30-40毫升/亩",
+            "method_raw": "喷雾"
+          }
+        },
+        {
+          "csv_line": 2601,
+          "use_id": 2598,
+          "row": {
+            "reg_no": "PD20230677",
+            "crop_raw": "水稻",
+            "crop_normalized": "rice",
+            "crop_status": "exact",
+            "target_raw": "稻纵卷叶螟",
+            "detect_class": "1",
+            "detect_class_status": "exact",
+            "target_normalized": "稻纵卷叶螟",
+            "target_status": "exact",
+            "dose_raw": "5-7毫升/亩",
+            "method_raw": "喷雾"
+          }
+        }
+      ],
+      "dropped": [
+        {
+          "csv_line": 568,
+          "row": {
+            "reg_no": "PD20085477",
+            "crop_raw": "水稻",
+            "crop_normalized": "rice",
+            "crop_status": "exact",
+            "target_raw": "稻纵卷叶螟",
+            "detect_class": "1",
+            "detect_class_status": "exact",
+            "target_normalized": "稻纵卷叶螟",
+            "target_status": "exact",
+            "dose_raw": "20-40克/亩",
+            "method_raw": "喷雾"
+          },
+          "duplicate_of_csv_line": 567,
+          "duplicate_of_use_id": 566
+        },
+        {
+          "csv_line": 591,
+          "row": {
+            "reg_no": "PD20085783",
+            "crop_raw": "水稻",
+            "crop_normalized": "rice",
+            "crop_status": "exact",
+            "target_raw": "稻纵卷叶螟",
+            "detect_class": "1",
+            "detect_class_status": "exact",
+            "target_normalized": "稻纵卷叶螟",
+            "target_status": "exact",
+            "dose_raw": "30-40毫升/亩",
+            "method_raw": "喷雾"
+          },
+          "duplicate_of_csv_line": 590,
+          "duplicate_of_use_id": 588
+        },
+        {
+          "csv_line": 2602,
+          "row": {
+            "reg_no": "PD20230677",
+            "crop_raw": "水稻",
+            "crop_normalized": "rice",
+            "crop_status": "exact",
+            "target_raw": "稻纵卷叶螟",
+            "detect_class": "1",
+            "detect_class_status": "exact",
+            "target_normalized": "稻纵卷叶螟",
+            "target_status": "exact",
+            "dose_raw": "5-7毫升/亩",
+            "method_raw": "喷雾"
+          },
+          "duplicate_of_csv_line": 2601,
+          "duplicate_of_use_id": 2598
+        }
+      ]
+    }
+  },
+  "products": {
+    "scope": "single_ingredient_only",
+    "phi_status_counts": {
+      "ok": 2542,
+      "ambiguous": 64,
+      "not_mentioned": 185,
+      "parse_failed": 1,
+      "range": 2
+    },
+    "max_uses_status_counts": {
+      "ok": 2404,
+      "not_mentioned": 287,
+      "parse_failed": 53,
+      "ambiguous": 41,
+      "range": 9
+    },
+    "valid_until_iso": true,
+    "review_status": "all needs_review (60-sample audit pending)"
+  },
+  "thresholds": {
+    "rows": 12,
+    "usable": 0,
+    "review_status": {
+      "needs_review": 12
+    },
+    "by_source": {
+      "S1_NYT4298_2023": 12
+    },
+    "s2_thresholds": 0,
+    "s4_background_candidates_in_thresholds": 0,
+    "candidate_id_to_threshold_id": {
+      "S1-T01": 1,
+      "S1-T02": 2,
+      "S1-T03": 3,
+      "S1-T04": 4,
+      "S1-T05": 5,
+      "S1-T06": 6,
+      "S1-T07": 7,
+      "S1-T08": 8,
+      "S1-T09": 9,
+      "S1-T10": 10,
+      "S1-T11": 11,
+      "S1-T12": 12
+    },
+    "pending": [
+      "S1-T10 unit unconfirmed (comparator '>' accepted)",
+      "S1-T11 range 10-15 semantics pending",
+      "S1-T06..T09 comparator NULL awaiting evidence"
+    ]
+  },
+  "passages": {
+    "rows": 40,
+    "by_role": {
+      "background": 9,
+      "chemical_background": 20,
+      "nonchemical": 10,
+      "resistance_background": 1
+    }
+  },
+  "target_mapping": {
+    "version": "v2 (2026-12-20)",
+    "file": "corpus/extraction/S3_target_mapping/target_mapping_v2.csv",
+    "sha256": "7d2c5abe52bb736d060760f0efde783fe9cd71a36ac50f2f56b4edd20fc1ca45",
+    "target_status_counts": {
+      "ambiguous": 361,
+      "exact": 1448,
+      "group": 1166,
+      "unmapped": 146
+    },
+    "detect_class_status_counts": {
+      "ambiguous": 19,
+      "broad": 347,
+      "exact": 2609,
+      "unmapped": 146
+    }
+  },
+  "validation": {
+    "integrity_check": "ok",
+    "foreign_key_check": "ok",
+    "migration_v1_to_v2": "ok",
+    "counts_enforced": true,
+    "threshold_usable_rows": 0,
+    "thresholds_source": "S1 only",
+    "s4_thresholds_in_db": 0,
+    "ambiguity_mapping_checked": true,
+    "all_checks_passed": true
+  },
+  "notes": [
+    "S2 thresholds 0 (no numeric 防治指标 in either S2 document)",
+    "S4 11 threshold candidates remain in corpus/extraction only; never queried",
+    "resistance empty; S2 resistance statement is repost/C candidate, not activated",
+    "S2 Jiangsu trend remains repost/C; Jiangyin remains original/A, region Jiangyin only"
+  ]
+}

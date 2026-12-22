@@ -37,7 +37,7 @@
 
 ## 修订 rev. 2026-12-22（第二遍独立重读后）
 
-- 本地 Qwen（离线）对固定 60 条样本做第二遍独立重读（只看原始标签原文）；触发并确认 3 类规则缺陷，`extract12 → extract13`，全量 2794 条重算：PHI `ok 2556 / ambiguous 58 / range 2 / not_mentioned 177 / parse_failed 1`；max_uses `ok 2407 / ambiguous 37 / range 9 / not_mentioned 288 / parse_failed 53`。14 个产品值变化（明细见 `audit/second_read_qwen_report.md` §3）。
+- 本地 Qwen（离线）对固定 60 条样本做第二遍独立重读（只看原始标签原文）；触发并确认 3 类规则缺陷，`extract12 → extract13`，全量 2794 条重算：PHI `ok 2556 / ambiguous 58 / range 2 / not_mentioned 177 / parse_failed 1`；max_uses `ok 2407 / ambiguous 37 / range 9 / not_mentioned 288 / parse_failed 53`。15 个产品值/状态变化、19 个字段行（另 133 个产品仅 evidence 改为逐字句；明细见 `audit/extract12_vs_extract13_diff.csv` 与 `second_read_qwen_report.md` §3）。
 - 重建 SQLite/manifest，`validate_corpus.py` 全部通过（integrity ok、外键 0、交叉校验通过）。
 - 60 条 AI 审计重算：PHI 59/60、max_uses 59/60（唯一未过为 PD85121-27 原文空白，parse_failed 正确）；剂量 72/73、靶标 73/73、有效成分 60/60、登记状态 60/60。**仍为 AI 辅助，不是人工 GT；人工签字表更新为 `products_sample60_human_signoff_sheet_v2.csv`（v1 被 Excel 占用且 39/47/55/59 行值已变化，作废）。**
 - 阈值闸门未变：`thresholds` 12 条全部 `usable=0`、S4 不进表、resistance 空、corpus_v1.0 未冻结、cases_v1 未生成、三智能体未启动。

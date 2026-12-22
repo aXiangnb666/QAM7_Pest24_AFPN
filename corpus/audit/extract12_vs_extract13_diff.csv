@@ -1,0 +1,20 @@
+﻿reg_no,product_name,field,extract12_status,extract12_value,extract12_evidence,extract13_status,extract13_value,extract13_evidence,reason_group
+PD20110155,吡虫啉,phi,not_found,,,ok,7,本品在水稻上使用的安全期为7天，每季作物最多使用2次。,phi_synonym_safety_period
+PD20151931,噻虫嗪,phi,ambiguous,21;42,本品在水稻上使用时的安全间隔期为21天，在薤（藠头）上使用时的安全间隔期为42天，每季作物最多使用均为1次,ok,21,本品在水稻上使用时的安全间隔期为21天，在薤（藠头）上使用时的安全间隔期为42天，每季作物最多使用均为1次,other_crop_single_char_leak
+PD20142196,噻虫嗪,phi,ambiguous,14;42,在水稻上每季最多使用2次，安全间隔期14天；,ok,14,在水稻上每季最多使用2次，安全间隔期14天；,other_crop_single_char_leak
+PD20142196,噻虫嗪,max_uses,ambiguous,1;2,在水稻上每季最多使用2次，安全间隔期14天；,ok,2,在水稻上每季最多使用2次，安全间隔期14天；,other_crop_single_char_leak
+PD20095151,异丙威,phi,not_found,,,ok,14,本品在水稻上安全期为14天，每季作物最多使用3次,phi_synonym_safety_period
+PD20090277,异丙威,phi,not_found,,,ok,30,在水稻上安全期为30天，每个季最多使用2次。,phi_harvest_before_statement
+PD20101924,阿维菌素,phi,ambiguous,14;21,水稻上使用的安全间隔期为21天，每季最多使用2次；,ok,21,水稻上使用的安全间隔期为21天，每季最多使用2次；,other_crop_single_char_leak
+PD20101924,阿维菌素,max_uses,ambiguous,1;2,水稻上使用的安全间隔期为21天，每季最多使用2次；,ok,2,水稻上使用的安全间隔期为21天，每季最多使用2次；,other_crop_single_char_leak
+PD20142502,茚虫威,phi,ambiguous,7;28,本品在水稻上的安全间隔期为28天，最多施药2次，施药间隔期7天；,ok,28,本品在水稻上的安全间隔期为28天，最多施药2次，施药间隔期7天；,other_crop_single_char_leak; wrong max_uses value removed
+PD20142502,茚虫威,max_uses,ok,1,在姜上的安全间隔期为7天，每季最多施药1次；,not_found,,,other_crop_single_char_leak; wrong max_uses value removed
+PD20093778,甲氨基阿维菌素苯甲酸盐,max_uses,ambiguous,1;3,水稻上的安全间隔期为14天，每季作物最多使用3次；,ok,3,水稻上的安全间隔期为14天，每季作物最多使用3次；,other_crop_single_char_leak
+PD20092293,毒死蜱,phi,not_found,,,ok,30,在水稻上安全期间隔期30天，最多使用3次。,phi_synonym_safety_period
+PD20140304,茚虫威,phi,ambiguous,7;21,在水稻上每季作物最多使用2次，安全间隔期为21天。,ok,21,在水稻上每季作物最多使用2次，安全采收间隔期为21天。,other_crop_single_char_leak
+PD20140304,茚虫威,max_uses,ambiguous,1;2,在水稻上每季作物最多使用2次，安全间隔期为21天。,ok,2,在水稻上每季作物最多使用2次，安全采收间隔期为21天。,other_crop_single_char_leak
+PD20085578,毒死蜱,phi,not_found,,,ok,30,本品在水稻作物上使用的安全期为30天，每个作物周期的最多使用次数为3次,phi_synonym_safety_period
+PD20132660,茚虫威,phi,ambiguous,7;28,在水稻上的安全间隔期为28天，每季最多使用2次；,ok,28,在水稻上的安全间隔期为28天，每季最多使用2次；,other_crop_single_char_leak
+PD20060113,三唑磷,phi,not_found,,,ok,30,"最后一次用药应不少于作物收获前30天,一季作物最多使用2次。",phi_harvest_before_statement
+PD20060112,三唑磷,phi,not_found,,,ok,30,"最后一次用药应不少于作物收获前30天,一季作物最多使用2次。",phi_harvest_before_statement
+PD20091187,杀虫双,phi,not_found,,,ok,15,每季水稻使用次数不得超过3次，最后一次施药应离收获前15天以上。,phi_harvest_before_statement

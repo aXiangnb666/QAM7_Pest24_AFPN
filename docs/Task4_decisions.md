@@ -159,11 +159,11 @@
 
 **由第二读触发并经回看原文确认的规则修订（extract12 → extract13，全量重算，不手工改行）**：
 1. 单字作物名（如薤）原来不进入"其他作物"，导致他作物值串入水稻 → `_other_crop_in` 不再要求长度≥2；修复 7 个产品（PD20151931/PD20142196/PD20101924/PD20140304/PD20132660/PD20093778/PD20142502）。
-2. "安全期"作"安全间隔期"同义识别（不再改写原句）→ PD20095151（14）、PD20085578（30）。
-3. "最后1次…收获前/采收前 X 天 / 不少于…收获前 X 天"作为 PHI；明确排除"收获前 X 天禁止使用"禁令句 → PD20060113、PD20060112（30）、PD20091187（15）、PD20090277（30）、PD20110155（7）。
+2. "安全期/安全期间隔期"作"安全间隔期"同义识别（不再改写原句）→ PD20095151（14）、PD20085578（30）、PD20110155（7）、PD20092293（30）。
+3. "最后1次…收获前/采收前 X 天 / 不少于…收获前 X 天"作为 PHI；明确排除"收获前 X 天禁止使用"禁令句 → PD20060113、PD20060112（30）、PD20091187（15）、PD20090277（30）。
 4. evidence 改为从原文回填逐字句，消除证据归一化。
 
-**修订后**：PHI `ok 2556 / ambiguous 58 / range 2 / not_mentioned 177 / parse_failed 1`；max_uses `ok 2407 / ambiguous 37 / range 9 / not_mentioned 288 / parse_failed 53`；SQLite 重建 + `validate_corpus.py` 全通过；60 条 AI 审计 59/60、59/60（唯一未过为原文空白，parse_failed 正确）；人工签字表更新为 `products_sample60_human_signoff_sheet_v2.csv`。未冻结 corpus_v1.0、未生成 cases_v1、未启动三智能体；阈值闸门不变（usable 全 0）。
+**修订后**（值/状态变化 15 个产品、19 个字段行；另 133 个产品仅 evidence 逐字化；差异清单 `corpus/audit/extract12_vs_extract13_diff.csv`；旧库归档 `corpus/build_history/`）：PHI `ok 2556 / ambiguous 58 / range 2 / not_mentioned 177 / parse_failed 1`；max_uses `ok 2407 / ambiguous 37 / range 9 / not_mentioned 288 / parse_failed 53`；SQLite 重建 + `validate_corpus.py` 全通过；60 条 AI 审计 59/60、59/60（唯一未过为原文空白，parse_failed 正确）；人工签字表更新为 `products_sample60_human_signoff_sheet_v2.csv`。未冻结 corpus_v1.0、未生成 cases_v1、未启动三智能体；阈值闸门不变（usable 全 0）。
 
 ## D14. 语料语言策略：中文证据 + 英文系统/报告（2026-12-22）
 
@@ -172,3 +172,24 @@
 - **B 机器层（英文 ASCII）**：表/列名、状态枚举、crop='rice'、检测类别、单位/metric/survey_method/comparator/role/evidence_level，以及待补的 target_code/method_code/stage_code；代码、检索、判定只认这一层，不用中文字符串做 join。
 - **C 展示层（英文派生）**：报告正文、表头、附录数据字典、示例的英文名称/译文；由 B 层映射或翻译生成，不写回 A 层、不作为证据；引用中文原句时附英文译文并注明原文存于仓库。
 - 实施：当前 v0.1 不重写；按需建 `target_glossary` / `method_glossary` / `stage_glossary`（带版本与 SHA）；若进入 schema v2.1 仅新增代码列（target_code/method_code/growth_stage_code/region_code 等）。详见 `corpus/LANGUAGE_POLICY.md`（草案）。
+
+## D15. 三张映射表 v1.0 与校验（2026-12-22）
+
+**决定**：按 D14 三层语言策略，先做 CSV 层版本化受控词表，**暂不改 Schema v2.1、不改数据库**。生成脚本 `code/corpus_build/make_mappings_v1.py`，校验 `validate_mappings.py`。
+
+| 映射表 | 行 | 状态分布 |
+|---|---:|---|
+| `corpus/mappings/target_mapping_v1.csv` | 18 | exact 7（含 group 1：`稻飞虱→rice_planthopper_group`）、ambiguous 2（飞虱 342 行、螟虫 19 行，NULL）、unmapped 9（146 行，NULL） |
+| `corpus/mappings/method_mapping_v1.csv` | 18 | exact 9 个代码（spray/dusting/broadcast/seed_dressing/ultra_low_volume_spray/seed_coating/foliar_spray/seed_soaking/toxic_soil_method）、synonym 4（喷雾法/啧雾//喷雾→spray；撒施（苗床）→broadcast）、ambiguous 4（喷雾、泼浇 / 喷雾,泼浇 / 撒滴 / 洒滴，NULL，共 11 行） |
+| `corpus/mappings/growth_stage_mapping_v1.csv` | 6 | exact 4（seedling_nursery_stage / tillering_stage / peak_tillering_stage / panicle_stage）、composite 2（分蘖及圆秆拔节期、分蘖-拔节期 暂共 `tillering_to_jointing_stage`，待审核是否等价） |
+
+全部行 `mapping_version=v1.0`、`review_status=pending_review`，带 `evidence_source` 与 `notes`。`validate_mappings.py` **29/29 PASS**（报告 `corpus/mappings/mapping_validation_report.md`）：
+1. 完整性：覆盖 DB 全部 raw（target 18/18、method 18/18、stage 6/6；行数 3121/3121/12 一致）；
+2. 可逆追溯：每个非空代码至少一个 raw，代码不跨状态混用；
+3. 歧义不消除：ambiguous/unmapped 代码为空，unmapped 无 detect_class；
+4. 查询隔离：`rice_planthopper_group` 1166 条与具体种 1448 条用途行交集 0；`detect_class=0` 跨多个 target_code 且含 NULL，不能作农业靶标 JOIN；
+5. 锚点：每个 method 代码有 exact 锚点；stage composite 在 notes 说明。
+
+**历史版本保留**：旧库（extract12）归档于 `corpus/build_history/qam7_corpus_v0.1_rev1_extract12.sqlite`（SHA256 `4ae066284eea…`，manifest `manifest_v0.1_rev1_extract12.json`）；新库 SHA256 `97bf547e609f…`；`extract12.py`、`extract13.py` 均保留；值/状态差异清单 `corpus/audit/extract12_vs_extract13_diff.csv`（**15 个产品、19 个字段行**；另 133 个产品仅 evidence 改为逐字句）。注：修正后确认 PD20092293「安全期间隔期30天」属同义类、PD20110155「安全期为7天」属同义类。
+
+**当前项目状态**：extract13 接受；第二遍 Qwen 审查完成；产品字段人工签字仍待完成（`products_sample60_human_signoff_sheet_v2.csv`）；D14 接受；三张映射表已制作待人工审核；Schema v2.1 暂缓；corpus_v1.0 未冻结；50 案例未生成；三智能体未启动。

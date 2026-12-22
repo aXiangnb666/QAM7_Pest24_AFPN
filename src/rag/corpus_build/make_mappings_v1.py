@@ -1,0 +1,93 @@
+# -*- coding: utf-8 -*-
+"""Generate the three versioned controlled-vocabulary mapping tables (v1.0).
+
+No database is modified.  Codes are controlled identifiers, not English translations.
+Run: python make_mappings_v1.py
+"""
+import csv, os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.normpath(os.path.join(HERE, "..", "..", "corpus", "mappings"))
+os.makedirs(OUT, exist_ok=True)
+
+VER = "v1.0"
+REV = "pending_review"
+EV_T = "S3_ICAMA_registry: product_uses.target_raw (snapshot 2026-12-20; corpus rev 2026-12-22)"
+EV_M = "S3_ICAMA_registry: product_uses.method_raw (snapshot 2026-12-20; corpus rev 2026-12-22)"
+EV_G = "S1_NYT4298_2023: thresholds.growth_stage (Table B.1, PDF p.8 / printed p.5)"
+
+# raw_value, target_code, mapping_status, detect_class, detect_class_status, english_name, scientific_name, notes
+TARGETS = [
+    ("稻飞虱", "rice_planthopper_group", "group", "0", "exact", "Rice planthopper (group)", "",
+     "Pest24 class 0 label 'Rice planthopper' is a broad group; group target only, never auto-expanded to brown/small brown/white-backed planthopper"),
+    ("稻纵卷叶螟", "rice_leaf_roller", "exact", "1", "exact", "Rice leaf roller", "Cnaphalocrocis medinalis", ""),
+    ("二化螟", "striped_stem_borer", "exact", "9", "exact", "Striped stem borer", "Chilo suppressalis", "Pest24 class 9 official label is 'Stem borer'"),
+    ("飞虱", None, "ambiguous", "0", "broad", "", "", "generic word; survey hint only; no specific species target; NULL code"),
+    ("三化螟", "yellow_stem_borer", "exact", "2", "exact", "Yellow stem borer", "Scirpophaga incertulas", "Pest24 class 2 official label is 'Striped rice borer'"),
+    ("叶蝉", None, "unmapped", "", "unmapped", "", "", "not a Pest24 class; no species-level target evidence; keep unmapped"),
+    ("螟虫", None, "ambiguous", "", "ambiguous", "", "", "generic word for stem borers; must not be merged into 二化螟/三化螟/大螟; NULL code"),
+    ("蓟马", None, "unmapped", "", "unmapped", "", "", "not a Pest24 class; no species-level target evidence; keep unmapped"),
+    ("稻水象甲", None, "unmapped", "", "unmapped", "", "", "not a Pest24 class; no species-level target evidence; keep unmapped"),
+    ("稻苞虫", None, "unmapped", "", "unmapped", "", "", "not a Pest24 class; no species-level target evidence; keep unmapped"),
+    ("稻瘿蚊", None, "unmapped", "", "unmapped", "", "", "not a Pest24 class; no species-level target evidence; keep unmapped"),
+    ("褐飞虱", "brown_planthopper", "exact", "0", "broad", "Brown planthopper", "Nilaparvata lugens", "detect class 0 is broad; agricultural target kept at species level"),
+    ("大螟", "pink_stem_borer", "exact", "5", "exact", "Pink stem borer", "Sesamia inferens", "Pest24 class 5 official label is 'Meadow borer'"),
+    ("潜叶蝇", None, "unmapped", "", "unmapped", "", "", "not a Pest24 class; no species-level target evidence; keep unmapped"),
+    ("灰飞虱", "small_brown_planthopper", "exact", "0", "broad", "Small brown planthopper", "Laodelphax striatellus", "detect class 0 is broad; agricultural target kept at species level"),
+    ("稻蓟马", None, "unmapped", "", "unmapped", "", "", "not a Pest24 class; no species-level target evidence; keep unmapped"),
+    ("稻黏虫", None, "unmapped", "", "unmapped", "", "", "not a Pest24 class; no species-level target evidence; keep unmapped"),
+    ("象甲", None, "unmapped", "", "unmapped", "", "", "not a Pest24 class; no species-level target evidence; keep unmapped"),
+]
+
+# method_raw, method_code, mapping_status, notes
+METHODS = [
+    ("喷雾", "spray", "exact", ""),
+    ("喷粉", "dusting", "exact", ""),
+    ("撒施", "broadcast", "exact", ""),
+    ("拌种", "seed_dressing", "exact", ""),
+    ("超低容量喷雾", "ultra_low_volume_spray", "exact", ""),
+    ("种子包衣", "seed_coating", "exact", ""),
+    ("喷雾、泼浇", None, "ambiguous", "composite of spray + pouring/splashing; split into components before coding"),
+    ("茎叶喷雾", "foliar_spray", "exact", ""),
+    ("撒滴", None, "ambiguous", "rare wording; cannot be uniquely resolved to spray/broadcast/drench; keep ambiguous"),
+    ("洒滴", None, "ambiguous", "rare wording; cannot be uniquely resolved to spray/broadcast/drench; keep ambiguous"),
+    ("撒施（苗床）", "broadcast", "synonym", "nursery-bed broadcast; the nursery-bed restriction stays in raw only"),
+    ("喷雾,泼浇", None, "ambiguous", "composite of spray + pouring/splashing (ASCII comma variant); split before coding"),
+    ("兑水喷雾", "spray", "synonym", "water-diluted spray"),
+    ("浸种", "seed_soaking", "exact", ""),
+    ("毒土法", "toxic_soil_method", "exact", ""),
+    ("喷雾法", "spray", "synonym", ""),
+    ("啧雾", "spray", "synonym", "typo of 喷雾 in source label"),
+    ("/喷雾", "spray", "synonym", "leading slash artifact in source label"),
+]
+
+# stage_raw, growth_stage_code, mapping_status, notes
+STAGES = [
+    ("育秧期", "seedling_nursery_stage", "exact", ""),
+    ("穗期", "panicle_stage", "exact", "heading/panicle stage"),
+    ("分蘖盛期", "peak_tillering_stage", "exact", ""),
+    ("分蘖期", "tillering_stage", "exact", ""),
+    ("分蘖及圆秆拔节期", "tillering_to_jointing_stage", "composite", "composite stage: tillering through jointing (S1-T09)"),
+    ("分蘖-拔节期", "tillering_to_jointing_stage", "composite", "S1-T12 (大螟, listing_only, no numeric value); shares code with 分蘖及圆秆拔节期 - review whether equivalent"),
+]
+
+
+def write(name, header, rows):
+    p = os.path.join(OUT, name)
+    with open(p, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f); w.writerow(header); w.writerows(rows)
+    print(name, len(rows))
+
+
+write("target_mapping_v1.csv",
+      ["raw_value", "target_code", "mapping_status", "detect_class", "detect_class_status",
+       "english_name", "scientific_name", "mapping_version", "review_status", "evidence_source", "notes"],
+      [[*r[:7], VER, REV, EV_T, r[7]] for r in TARGETS])
+
+write("method_mapping_v1.csv",
+      ["method_raw", "method_code", "mapping_status", "mapping_version", "review_status", "evidence_source", "notes"],
+      [[r[0], r[1] or "", r[2], VER, REV, EV_M, r[3]] for r in METHODS])
+
+write("growth_stage_mapping_v1.csv",
+      ["stage_raw", "growth_stage_code", "mapping_status", "mapping_version", "review_status", "evidence_source", "notes"],
+      [[r[0], r[1] or "", r[2], VER, REV, EV_G, r[3]] for r in STAGES])
