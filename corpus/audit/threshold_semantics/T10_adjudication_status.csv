@@ -1,0 +1,2 @@
+﻿threshold_id,candidate_id,pest,stage,value,comparator_raw,comparator_normalized,unit_raw,unit_db,unit_status_db,candidate_unit,external_evidence_level,status,threshold_usable_db,review_status_db,decision,reviewer,review_date
+10,S1-T10,稻纵卷叶螟,穗期,10000,过,>,头,,unconfirmed,头/亩,external_corroboration_not_S1_interpretation,external_evidence_found_pending_human_adjudication,0,needs_review,,,
