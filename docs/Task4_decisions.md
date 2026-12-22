@@ -193,3 +193,13 @@
 **历史版本保留**：旧库（extract12）归档于 `corpus/build_history/qam7_corpus_v0.1_rev1_extract12.sqlite`（SHA256 `4ae066284eea…`，manifest `manifest_v0.1_rev1_extract12.json`）；新库 SHA256 `97bf547e609f…`；`extract12.py`、`extract13.py` 均保留；值/状态差异清单 `corpus/audit/extract12_vs_extract13_diff.csv`（**15 个产品、19 个字段行**；另 133 个产品仅 evidence 改为逐字句）。注：修正后确认 PD20092293「安全期间隔期30天」属同义类、PD20110155「安全期为7天」属同义类。
 
 **当前项目状态**：extract13 接受；第二遍 Qwen 审查完成；产品字段人工签字仍待完成（`products_sample60_human_signoff_sheet_v2.csv`）；D14 接受；三张映射表已制作待人工审核；Schema v2.1 暂缓；corpus_v1.0 未冻结；50 案例未生成；三智能体未启动。
+
+## D16. 映射表 v1.1 修订（2026-12-22，按审核意见）
+
+**范围**：只改 CSV 层映射表与校验，不改数据库/Schema v2.1；全部行仍 `pending_review`。
+
+1. **大螟**：`target_code=sesamia_inferens`、`scientific_name=Sesamia inferens`、`english_name=Pink stem borer`；新增 `pest24_detect_label=Meadow borer` 单独保留 Pest24 class 5 原始英文标签，不主张其为标准同义词；notes 记录物种依据（大螟=Sesamia inferens；EPPO SESAIN / ICAR-NBAIR pink stem borer 等）；行保持 pending_review。其余检测类别行同步补 `pest24_detect_label`。
+2. **方法**：`喷雾、泼浇`/`喷雾,泼浇`/`撒滴`/`洒滴` 维持 ambiguous、code 与 parent 为空，不进入精确匹配；`超低容量喷雾` 独立 `ultra_low_volume_spray`；`兑水喷雾` 从 synonym(spray) 改为独立 exact 代码 `water_diluted_spray`；`茎叶喷雾`=`foliar_spray`；新增 `parent_method_code` 列（ULV/water_diluted/foliar 的 parent=spray，仅分类统计，不用于精确匹配）。`喷雾法`/`啧雾`/`/喷雾` 作为 spray 的书写变体同义。
+3. **生育期**：拆分 `分蘖及圆秆拔节期→tillering_to_round_stem_jointing_stage`（composite，T09）与 `分蘖-拔节期→tillering_to_jointing_stage`（composite，T12）；新增 `usage_scope`（`threshold_context` / `non_threshold_context`）与 `linked_threshold_ids`；T12 行 `non_threshold_context`，从有效阈值生育期映射集合排除。
+4. **校验**：`validate_mappings.py` 保留原 29 项并新增 T6/T7/T8 共 16 项，**45/45 PASS**；新增精确匹配隔离测试：有效阈值 stage 映射覆盖 11 条有数值阈值（id 1–11），T12 仅 1 条无值；`tillering_to_jointing_stage` 在有效集合中返回 0 条，`tillering_to_round_stem_jointing_stage` 仅返回 T09；两代码不共用。
+5. 映射表 `mapping_version=v1.1`，文件仍为 `corpus/mappings/{target,method,growth_stage}_mapping_v1.csv`；报告 `mapping_validation_report.md`、说明 `README.md` 同步更新。未改数据库，未冻结 corpus_v1.0。

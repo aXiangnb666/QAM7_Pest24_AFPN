@@ -1,36 +1,38 @@
-# 映射表 v1.0（受控词表，CSV 层；不改数据库）
+# 映射表 v1.1（受控词表，CSV 层；不改数据库）
 
-日期：2026-12-22；版本 `mapping_version=v1.0`；所有行 `review_status=pending_review`（待人工审核）。
+日期：2026-12-22；版本 `mapping_version=v1.1`（v1.0 的语义边界修订）；所有行 `review_status=pending_review`（待人工签字）。
 
 | 文件 | 行数 | 内容 |
 |---|---:|---|
-| `target_mapping_v1.csv` | 18 | 农业靶标 raw（S3 `product_uses.target_raw`）→ `target_code`；同时保留检测类别 `detect_class` 及 `detect_class_status` |
-| `method_mapping_v1.csv` | 18 | 施用方法 raw（S3 `product_uses.method_raw`）→ `method_code` |
-| `growth_stage_mapping_v1.csv` | 6 | S1 阈值表生育期 raw（`thresholds.growth_stage`）→ `growth_stage_code` |
-| `mapping_validation_report.md` | — | 校验结果（29/29 PASS）与代码→原文对照表 |
+| `target_mapping_v1.csv` | 18 | 农业靶标 raw → `target_code`；保留 `detect_class / detect_class_status / pest24_detect_label`（Pest24 原始英文类名）及 `english_name / scientific_name` |
+| `method_mapping_v1.csv` | 18 | 施用方法 raw → `method_code`，含 `parent_method_code`（仅分类统计用） |
+| `growth_stage_mapping_v1.csv` | 6 | S1 生育期 raw → `growth_stage_code`，含 `usage_scope`（`threshold_context` / `non_threshold_context`）与 `linked_threshold_ids` |
+| `mapping_validation_report.md` | — | 校验结果（45/45 PASS：原有 29 项 + v1.1 新增 16 项）与代码→原文对照 |
 
-## 词表规则
+## v1.1 修订点（对应审核意见）
 
-- **代码是受控标识符，不是英文翻译**；同一个 raw 永远只有一个代码，原始中文值永远保留在 `raw_value / method_raw / stage_raw`。
-- `mapping_status`：
-  - target：`exact | group | ambiguous | unmapped`
-  - method：`exact | synonym | ambiguous | unmapped`
-  - stage：`exact | composite | ambiguous | unmapped`
-- 只有 `exact / synonym / group / composite` 有非空代码；`ambiguous` 与 `unmapped` 的代码必须为空（不强行映射）。
-- **group 不展开**：`稻飞虱 → rice_planthopper_group` 只表示群体靶标，不自动匹配 `brown_planthopper`（褐飞虱）、`small_brown_planthopper`（灰飞虱）等具体种；后两者按具体种登记用途严格匹配。
-- **检测类别与农业靶标分离**：`detect_class=0` 同时覆盖 `rice_planthopper_group`、`brown_planthopper`、`small_brown_planthopper` 和 `飞虱`（ambiguous，无代码）→ 检测类别不能作为农业登记靶标的 JOIN 键。
-- **方法同义词**：`喷雾法 / 啧雾（原文错字） / /喷雾（前缀残留） / 兑水喷雾` 归 `spray`；`撒施（苗床）` 归 `broadcast`（苗床限定仍在 raw）。复合方法（`喷雾、泼浇`、`喷雾,泼浇`）与无法唯一判定的 `撒滴/洒滴` 保持 `ambiguous`、代码为空。
-- **复合生育期**：`分蘖及圆秆拔节期` 与 `分蘖-拔节期` 暂共用 `tillering_to_jointing_stage`（`composite`），后者为 S1-T12 大螟 listing_only 行（无数值）；两者是否等价需人工审核确认，不自动与单阶段合并。
+1. **大螟命名拆开**：`target_code=sesamia_inferens`（稳定物种代码）、`scientific_name=Sesamia inferens`、`english_name=Pink stem borer`；新增 `pest24_detect_label=Meadow borer` 单独保留 Pest24 class 5 原始英文标签；notes 写明依据 EPPO SESAIN / ICAR-NBAIR 等只支持物种名称，**不主张 Meadow borer 是 Pink stem borer 的标准同义词**；该行仍 `pending_review`。其他有检测类别的行同样补 `pest24_detect_label`。
+2. **方法不无条件合并**：`喷雾、泼浇` / `喷雾,泼浇` / `撒滴` / `洒滴` 维持 `ambiguous`、代码与 parent 均为空，不进入精确匹配；`超低容量喷雾` 独立 `ultra_low_volume_spray`；`兑水喷雾` 从 spray 同义改为独立 `water_diluted_spray`（exact）；`茎叶喷雾` 为 `foliar_spray`。三者 `parent_method_code=spray` 仅用于分类统计，正式登记用途精确匹配仍用各自代码。`喷雾法` / `啧雾` / `/喷雾` 仅作 `spray` 的书写变体同义（notes 已说明）。
+3. **复合生育期拆分**：`分蘖及圆秆拔节期 → tillering_to_round_stem_jointing_stage`（composite，T09）；`分蘖-拔节期 → tillering_to_jointing_stage`（composite，S1-T12 大螟 listing_only，无数值）。**T12 行 `usage_scope=non_threshold_context`**，从有效阈值生育期映射集合排除；`linked_threshold_ids` 与 thresholds 表逐行核对（有效 11 条数值阈值 vs T12 1 条）。
 
-## 已通过的三类测试（`validate_mappings.py`）
+## 词表规则（不变）
 
-1. **可逆追溯**：18/18/6 条 raw 全覆盖；每个非空代码至少对应一个 raw；代码不跨状态混用；逐代码→raw→行数见校验报告。
-2. **歧义不强行消除**：target `ambiguous=2`（飞虱 342 行、螟虫 19 行）与 `unmapped=9`（146 行）、method `ambiguous=4`（11 行）全部代码为空；`unmapped` 目标不带 `detect_class`。
-3. **查询隔离**：`rice_planthopper_group` 仅 1166 条（仅 raw 稻飞虱），与 7 个具体种用途行（1448 条）交集 0；`detect_class=0` 跨多个 target_code 且含 NULL。
+- 代码是稳定的**受控标识符**，不是英文翻译；中文 raw 始终保留。
+- `mapping_status`：target=`exact|group|ambiguous|unmapped`；method=`exact|synonym|ambiguous|unmapped`；stage=`exact|composite|ambiguous|unmapped`。`ambiguous/unmapped` 代码必须为空。
+- **group 不展开**：`稻飞虱 → rice_planthopper_group` 不匹配 `brown_planthopper`（褐飞虱）/`small_brown_planthopper`（灰飞虱）等具体种。
+- **检测类别与农业靶标分离**：`detect_class=0` 覆盖多个 target_code 且含 NULL（`飞虱` ambiguous），不能作农业靶标 JOIN 键。
+- 复合及歧义方法不得拆成确定单一方法（如 `喷雾、泼浇` 不得映射为 `spray`）。
 
-## 待人工审核（不阻塞映射表草案使用）
+## 校验（`validate_mappings.py`）
 
-- `target_mapping` 具体种学名/英文名（尤其 `pink_stem_borer` 对应 Pest24 类 5 官方标签 "Meadow borer"）、未映射 9 类是否维持 unmapped；
-- `method_mapping` 的 `撒滴/洒滴`、`喷雾、泼浇` 是否需要拆分或在原始数据侧清洗；
-- `growth_stage_mapping` 两个复合期共码是否合理；
-- 审核通过后再把 `review_status` 改为 `approved`，并决定是否进入 Schema v2.1（新增代码列）。**当前未改任何数据库结构或数据。**
+原有 29 项全部保留（完整性 / 可逆追溯 / 歧义不消除 / 查询隔离 / 锚点），新增：
+- T6 大螟物种代码、学名/英文名/Pest24 标签分离与格式；
+- T7 复合方法保持 ambiguous、parent 码合法、ULV/兑水/茎叶与普通喷雾不合并；
+- T8 两个复合生育期代码拆分、T12 `non_threshold_context`、`linked_threshold_ids` 对齐、有效阈值检索恰好 11 条且 `tillering_to_jointing_stage` 在有效集合中返回 0 条、`tillering_to_round_stem_jointing_stage` 仅返回 T09。
+
+**总判定：PASS（45/45）**，详 `mapping_validation_report.md`。
+
+## 待人工最终签字
+
+- 42 行全部 `pending_review`；请确认后再逐表改 `review_status=approved`；
+- 审核通过前不进入 Schema v2.1（不加数据库代码列），数据库仍保持 corpus v0.1 rev extract13 不变。
