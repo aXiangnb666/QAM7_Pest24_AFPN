@@ -1,4 +1,6 @@
-# 人工签字说明（products_sample60_human_signoff_sheet.csv）
+# 人工签字说明（products_sample60_human_signoff_sheet_v2.csv）
+
+> rev 2026-12-22：extract13 重建后库值有变化（sample 39/47/55/59：39 的 14/2 由 ambiguous→ok；47 PHI 由 not_mentioned→30；55 PHI→14；59 PHI→30），请使用 **v2** 签字表；v1 作废（且当时被 Excel 占用）。
 
 **签字核对的是什么**：只核对“归档页面 → 数据库字段”的**转录忠实度**（数字、单位、周期词、作物、原文是否有这句话），**不要求**判断农药标签的农艺/毒理结论是否科学。标签本身是官方登记依据，正确性来源是官方核准标签，不是我们的判断。
 
