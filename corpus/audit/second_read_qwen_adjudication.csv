@@ -1,0 +1,25 @@
+﻿sample_id,reg_no,product_name,field,category,db_value,model_value,model_quote,quote_in_label,verdict,reason,action
+28,PD20091704,毒死蜱,phi,disagree_value,ok/7,ok/24,施药后应设立警示标志，人畜在施药24小时后方可进入施药地点。,True,model_wrong,把『施药24小时后方可进入』当成安全间隔期；同图另有『安全间隔期7天』，DB 7 正确。,none
+43,PD85121-27,乐果,phi,db_parse_failed,parse_failed/,ok/21,在水稻上的安全间隔期为   天，每季最多使用   次；,True,model_fabricated,标签原文水稻栏为『安全间隔期为   天』（空白），DB parse_failed 正确；模型给出 21 无原文依据。,none
+43,PD85121-27,乐果,mu,db_parse_failed,parse_failed/,ok/2,在水稻上的安全间隔期为   天，每季最多使用   次；,True,model_fabricated,标签原文水稻栏为『每季最多使用   次』（空白），DB parse_failed 正确；模型给出 2 无原文依据。,none
+44,PD20091220,甲氨基阿维菌素苯甲酸盐,phi,model_finds_value_db_not_mentioned,not_mentioned/,ok/3,本品在十字花科甘蓝上使用的安全间隔期为3天，每季最多使用2次。,True,model_other_crop,原句明确为『十字花科甘蓝上』，非水稻；DB not_mentioned 正确。,none
+44,PD20091220,甲氨基阿维菌素苯甲酸盐,mu,model_finds_value_db_not_mentioned,not_mentioned/,ok/2,本品在十字花科甘蓝上使用的安全间隔期为3天，每季最多使用2次。,True,model_other_crop,同上，甘蓝的 2 次不是水稻。,none
+45,PD20212851,球孢白僵菌,phi,model_finds_value_db_not_mentioned,not_mentioned/,ok/21,,False,model_fabricated,模型 quote 为空，标签无安全间隔期表述；DB not_mentioned 正确。,none
+45,PD20212851,球孢白僵菌,mu,model_finds_value_db_not_mentioned,not_mentioned/,ok/1,,False,model_fabricated,模型 quote 为空，标签『施药1次』是各作物用法说明，非每季最多次数。,none
+46,PD20091232,苏云金杆菌,phi,model_finds_value_db_not_mentioned,not_mentioned/,ok/21,,False,model_fabricated,模型 quote 为空；标签无水稻安全间隔期表述。,none
+46,PD20091232,苏云金杆菌,mu,model_finds_value_db_not_mentioned,not_mentioned/,ok/2,,False,model_fabricated,模型 quote 为空；标签无每季最多使用次数表述。,none
+47,PD20085578,毒死蜱,phi,disagree_value,ok/30,ok/2,,False,model_wrong,模型给 2（无 quote）；原文『本品在水稻作物上使用的安全期为30天』，DB 已修正为 ok/30。,fixed_by_extract13
+48,PD20084969,苏云金杆菌,phi,model_finds_value_db_not_mentioned,not_mentioned/,ok/5,防治水稻二化螟：于卵孵化盛期至低龄幼虫高峰期施药，视虫情可用药1-2次，间隔期5-10天。,True,model_wrong,模型引用『间隔期5-10天』是两次施药的施药间隔，不是安全间隔期。,none
+48,PD20084969,苏云金杆菌,mu,model_finds_value_db_not_mentioned,not_mentioned/,ok/2,视虫情可用药1-2次,True,unresolved_semantic,原文『防治水稻二化螟…视虫情可用药1-2次』：是水稻靶标下的用药次数区间，但未写『每季最多』；规则保守记 not_mentioned。是否算 max_uses 需人工裁定，不自动改。,human_review
+50,PD20102021,苏云金杆菌,phi,model_finds_value_db_not_mentioned,not_mentioned/,ok/21,防治稻纵卷叶螟与烟青虫在卵孵化盛期,True,model_fabricated,模型引用『卵孵化盛期』与本字段无关，数值 21 无依据。,none
+50,PD20102021,苏云金杆菌,mu,model_finds_value_db_not_mentioned,not_mentioned/,ok/2,每季作物,False,model_fabricated,模型 quote『每季作物』不完整且未逐字命中；21/2 无依据。,none
+51,PD20152342,苏云金杆菌,phi,model_finds_value_db_not_mentioned,not_mentioned/,ok/21,施药后的田水不得直接排入水体，作物花期、蚕室和桑园附近禁用。,True,model_fabricated,模型引用『田水不得直接排入水体』与 PHI 无关。,none
+51,PD20152342,苏云金杆菌,mu,model_finds_value_db_not_mentioned,not_mentioned/,ok/2,建议与其他作用机制不同的杀虫剂轮换使用。,True,model_fabricated,模型引用抗性轮换句，与使用次数无关。,none
+52,PD20093338,苏云金杆菌,mu,model_finds_value_db_not_mentioned,not_mentioned/,ok/2,,False,model_fabricated,模型 quote 为空；标签无每季最多次数。,none
+53,PD85157-2,辛硫磷,phi,model_finds_value_db_not_mentioned,not_mentioned/,ok/5,,False,model_other_crop,模型给 5 来自茶树；水稻栏未写，末句『其他作物安全间隔期为7天』是否覆盖水稻需人工/登记标签整体裁定；DB not_mentioned 保守。,human_review
+53,PD85157-2,辛硫磷,mu,model_finds_value_db_not_mentioned,not_mentioned/,ok/1,,False,model_other_crop,模型给 1 来自茶树；水稻未单列。,human_review
+54,PD20230521,氯虫苯甲酰胺,mu,model_finds_value_db_not_mentioned,not_mentioned/,ok/1,,False,model_wrong,模型 quote 为空；原文『喷雾施药1次』是用法说明，不是每季最多次数。,none
+56,PD20085347,苏云金杆菌,mu,model_finds_value_db_not_mentioned,not_mentioned/,ok/1,,False,model_fabricated,模型 quote 为空；无每季最多次数表述。,none
+57,PD20098009,异丙威,phi,model_finds_value_db_not_mentioned,not_mentioned/,ok/3,田间灌3-4厘米浅水层保持2-3天,True,model_wrong,模型把『田间灌水层保持2-3天』当成 PHI；标签实际以『施药间隔期14天』表述，无安全间隔期。,none
+58,PD20081972,苏云金杆菌,mu,model_finds_value_db_not_mentioned,not_mentioned/,ok/1,,False,model_fabricated,模型 quote 为空；无每季最多次数表述。,none
+60,PD90106-20,苏云金杆菌,mu,model_finds_value_db_not_mentioned,not_mentioned/,ok/1,,False,model_fabricated,模型 quote 为空；无每季最多次数表述。,none

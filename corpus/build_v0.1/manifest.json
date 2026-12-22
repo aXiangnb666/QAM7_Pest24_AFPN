@@ -1,7 +1,7 @@
 {
   "corpus_version": "corpus_v0.1-build-acceptance",
   "status": "built; thresholds NOT activated; cases NOT frozen",
-  "built_at": "2026-12-20T18:09:28+08:00",
+  "built_at": "2026-12-22T14:16:41+08:00",
   "access_date": "2026-12-20",
   "schema": {
     "version": "v2",
@@ -15,7 +15,7 @@
   },
   "sqlite": {
     "file": "qam7_corpus.sqlite",
-    "sha256": "4ae066284eea8c58636dcafd506b15e08cda409b0fef3e57f39dd9306197a151",
+    "sha256": "97bf547e609f512632ada195211a443e6298456984b6712d38a6446df256d1f6",
     "size_bytes": 3010560
   },
   "sources": [
@@ -54,7 +54,7 @@
       "doc_title": "中国农药信息网农药登记数据（水稻登记产品子集：单剂、有效期内）",
       "source_type": "original",
       "evidence_level": "A",
-      "file_sha256": "3d35fa6a7c7bd030e102644b425c937e634f4ab7f63fe714826195b93c4b765f",
+      "file_sha256": "9d029a21c3542b512de07f365f23766e8b4e34e2d28dff2986c229af648e9fb1",
       "url": "https://www.icama.cn/BasicdataSystem/pesticideRegistration/queryselect.do",
       "published_at": null,
       "accessed_at": "2026-12-20"
@@ -216,17 +216,17 @@
   "products": {
     "scope": "single_ingredient_only",
     "phi_status_counts": {
-      "ok": 2542,
-      "ambiguous": 64,
-      "not_mentioned": 185,
+      "ok": 2556,
+      "ambiguous": 58,
+      "not_mentioned": 177,
       "parse_failed": 1,
       "range": 2
     },
     "max_uses_status_counts": {
-      "ok": 2404,
-      "not_mentioned": 287,
+      "ok": 2407,
+      "not_mentioned": 288,
       "parse_failed": 53,
-      "ambiguous": 41,
+      "ambiguous": 37,
       "range": 9
     },
     "valid_until_iso": true,

@@ -62,10 +62,15 @@ def crop_set(tt):
     return cr
 
 
+OTHER_CROP_WORDS = ("甘蓝", "十字花科", "茶树", "茶叶", "蔬菜", "柑橘", "柑桔", "苹果", "棉花", "小麦", "玉米",
+                    "大豆", "花生", "烟草", "姜", "大葱", "蒜", "黄瓜", "西瓜", "荔枝", "香蕉", "松树", "小白菜", "茭白")
+
 def rice_scoped(seg, rice_only, other_crops):
     if "水稻" in seg or any(k in seg for k in RICE_HINT):
         return True
-    if any(c in seg for c in other_crops if len(c) >= 2):
+    if any(k in seg for k in OTHER_CROP_WORDS):
+        return False
+    if any(c in seg for c in other_crops):
         return False
     return rice_only
 
@@ -73,7 +78,9 @@ def rice_scoped(seg, rice_only, other_crops):
 def audit_phi(p, tt, ttn, crops):
     other = [c for c in crops if "水稻" not in c and c not in ("稻", "柑桔", "柑橘")]
     rice_only = bool(crops) and all(("水稻" in c or c == "稻") for c in crops)
-    sents = [s.strip() for s in re.split(r"[。；;\n]", ttn) if ("安全间隔" in s or ("间隔" in s and ("收获" in s or "采收" in s)))]
+    sents = [s.strip() for s in re.split(r"[。；;\n]", ttn)
+             if ("安全间隔" in s or "安全期" in s or ("间隔" in s and ("收获" in s or "采收" in s))
+                 or re.search(r"最后.{0,12}(?:收获前|采收前)\s*\d+\s*天", s))]
     # numbers + days in rice-scoped sentences (or all if rice-only / mapping with 水稻)
     nums = []
     for s in sents:
@@ -154,14 +161,20 @@ def audit_mu(p, tt, ttn, crops):
 def main():
     con = sqlite3.connect(DB)
     con.row_factory = sqlite3.Row
-    rng = random.Random(SEED)
-    strata = {}
-    for st, n in STRATA.items():
-        regs = [r["reg_no"] for r in con.execute("SELECT reg_no FROM products WHERE phi_status=? ORDER BY reg_no", (st,))]
-        rng.shuffle(regs)
-        strata[st] = regs[:n]
-    sample = [(st, reg) for st, regs in strata.items() for reg in regs]
-    assert len(sample) == 60, {k: len(v) for k, v in strata.items()}
+    fixed = os.path.join(OUT, "sample60_fixed_regs.csv")
+    if os.path.exists(fixed):
+        # keep the original 60-product sample fixed so sign-off sheet and second read stay comparable
+        fx = list(csv.DictReader(open(fixed, encoding="utf-8-sig")))
+        sample = [(r["sample_phi_stratum"], r["reg_no"]) for r in sorted(fx, key=lambda x: int(x["sample_id"]))]
+    else:
+        rng = random.Random(SEED)
+        strata = {}
+        for st, n in STRATA.items():
+            regs = [r["reg_no"] for r in con.execute("SELECT reg_no FROM products WHERE phi_status=? ORDER BY reg_no", (st,))]
+            rng.shuffle(regs)
+            strata[st] = regs[:n]
+        sample = [(st, reg) for st, regs in strata.items() for reg in regs]
+    assert len(sample) == 60, len(sample)
     uniq = json.load(open(os.path.join(CORPUS, "sources/raw/S3_ICAMA/lists/unique.json"), encoding="utf-8"))
     reg_to_id = {m["reg_no"]: gid for gid, m in uniq.items()}
     detail, tag = load_raw({reg_to_id[r] for _, r in sample}, {r for _, r in sample})
@@ -173,7 +186,7 @@ def main():
         dt, tt = text_of(detail[gid]), text_of(tag[reg])
         dtn = norm(dt)
         ttn = re.sub(r"(?<=[0-9])\s+(?=[0-9])", "", norm(tt))
-        crops = crop_set(tt)
+        crops = [u["crop_raw"] for u in con.execute("SELECT DISTINCT crop_raw FROM product_uses WHERE reg_no=?", (reg,))]
         pv, pp, pev = audit_phi(p, tt, ttn, crops)
         mv, mp, mev = audit_mu(p, tt, ttn, crops)
 

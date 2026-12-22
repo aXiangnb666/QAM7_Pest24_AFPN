@@ -82,3 +82,19 @@
 - 旧统计（phi ok 2465/amb 45/range 2/not_found 282；max ok 2352/amb 53/range 9/not_found 380）作废；`not_found` 已按水稻语境拆为 `not_mentioned` / `parse_failed`（§4 旧表仅保留作历史）。
 - 新 SHA256：`records_final.jsonl.gz` 见 `sources/README.md` 更新行；`products_pilot.csv` 同步更新；`product_uses_pilot.csv` 未变。
 - 核验与错误类型见 `corpus/audit/products_sample60_audit_report.md`。
+
+
+---
+
+## 更新（2026-12-22，第二遍独立重读后规则迭代 extract12 → extract13）
+
+本地 Qwen 第二遍重读 60 条样本触发规则复审，确认 3 类缺陷并全量重算 2794 条（未手工改行）：单字作物名（薤）跨作物串值；"安全期"同义词；"最后1次…收获前 X 天"表述。evidence 改为从原文回填（逐字）。共 14 个产品变化。
+
+| 字段 | ok | ambiguous | range | not_mentioned | parse_failed |
+|---|---:|---:|---:|---:|---:|
+| phi_status | 2556 | 58 | 2 | 177 | 1 |
+| max_uses_status | 2407 | 37 | 9 | 288 | 53 |
+
+- 新哈希：`records_final.jsonl.gz` 9d029a21c3542b512de07f365f23766e8b4e34e2d28dff2986c229af648e9fb1；`products_pilot.csv` caa15b24260ec181de5bfd63d100b1b84bddda8602aff9ce314bd5b6d491aef5；`product_uses_pilot.csv` 未变。
+- SQLite 重建后 `qam7_corpus.sqlite` 97bf547e609f512632ada195211a443e6298456984b6712d38a6446df256d1f6；`manifest.json` 1871db5afea6d8b691f4fe9b1b09be07399ad550b234f6f81df8d98a4f05a7fc。
+- 详见 `corpus/audit/second_read_qwen_report.md`、`products_sample60_audit_report.md`（rev）。

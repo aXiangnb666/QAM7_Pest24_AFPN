@@ -150,3 +150,25 @@
 4. **S4 化学背景隔离**：`passages.role` 中 `chemical_background`（20 条）只解释政策/策略背景，**不得充当正式阈值、产品登记依据或施药剂量依据**；Retriever 必须按 role 过滤，`nonchemical/background/resistance_background` 各自隔离。
 5. **去重追溯**：`manifest.json → product_uses.dedup` 记录规则（完整字段全部相同才去重，不是仅 reg_no）、保留记录（csv_line/use_id/row）、被排除记录（duplicate_of）、源文件及 SHA256；3124→3121 可确定性复现。
 6. **阶段顺序**：阶段 A 收尾（人工签字 + manifest 去重复核）→ 阶段 B 阈值语义裁定（T10 单位、T11 区间语义、T06–T09 比较符、复核 T01–T05 条件完整性）→ 阶段 C 50 案例设计（显式绑定 `threshold_id`、拒答案例）→ 冻结 `cases_v1.json` → 三智能体。**当前不启动阶段 C/三智能体，检测侧继续封存。**
+
+## D13. 本地 Qwen 第二遍独立重读与 extract13 重建（2026-12-22）
+
+**做法**：Ollama + `qwen2.5-7b-instruct-local`（Q4_K_M，temperature 0，离线），对固定 60 条样本只给原始核准标签原文 + 产品名 + 水稻登记靶标，不给数据库值/规则中间结果；输出 `second_read_qwen.jsonl`、`second_read_qwen_compare.csv`、`second_read_qwen_adjudication.csv`、`second_read_qwen_report.md`（脚本 `code/corpus_build/second_read_qwen.py`、`compare_second_read.py`）。
+
+**性质**：第二个 AI 的独立复核，**不是人工 GT**；用于召回审计（找规则盲点），不计算总体准确率。60/60 JSON 解析成功；引文可在原文逐字找到 PHI 42/60、max_uses 40/60；模型多读的 20 个字段实例经逐条回看原文：13 条凭空给值、4 条他作物、2 条误把施药间隔/灌水当 PHI、1 条语义待裁定（PD20084969）。DB 有值行上：PHI 一致 43/45、max_uses 45/45。
+
+**由第二读触发并经回看原文确认的规则修订（extract12 → extract13，全量重算，不手工改行）**：
+1. 单字作物名（如薤）原来不进入"其他作物"，导致他作物值串入水稻 → `_other_crop_in` 不再要求长度≥2；修复 7 个产品（PD20151931/PD20142196/PD20101924/PD20140304/PD20132660/PD20093778/PD20142502）。
+2. "安全期"作"安全间隔期"同义识别（不再改写原句）→ PD20095151（14）、PD20085578（30）。
+3. "最后1次…收获前/采收前 X 天 / 不少于…收获前 X 天"作为 PHI；明确排除"收获前 X 天禁止使用"禁令句 → PD20060113、PD20060112（30）、PD20091187（15）、PD20090277（30）、PD20110155（7）。
+4. evidence 改为从原文回填逐字句，消除证据归一化。
+
+**修订后**：PHI `ok 2556 / ambiguous 58 / range 2 / not_mentioned 177 / parse_failed 1`；max_uses `ok 2407 / ambiguous 37 / range 9 / not_mentioned 288 / parse_failed 53`；SQLite 重建 + `validate_corpus.py` 全通过；60 条 AI 审计 59/60、59/60（唯一未过为原文空白，parse_failed 正确）；人工签字表更新为 `products_sample60_human_signoff_sheet_v2.csv`。未冻结 corpus_v1.0、未生成 cases_v1、未启动三智能体；阈值闸门不变（usable 全 0）。
+
+## D14. 语料语言策略：中文证据 + 英文系统/报告（2026-12-22）
+
+依据手册 p.14 §3.6：报告用英文（摘要 English abstract + 中文译文）；未规定内部语料/审计表语言。决定**三层分离，不整体翻译语料库**：
+- **A 证据层（中文原文，不译不改写）**：标签全文/引文、产品名、成分、登记靶标、剂量/方法原文、S1/S4 原文、阈值引文；受 SHA/quote_sha256 约束。
+- **B 机器层（英文 ASCII）**：表/列名、状态枚举、crop='rice'、检测类别、单位/metric/survey_method/comparator/role/evidence_level，以及待补的 target_code/method_code/stage_code；代码、检索、判定只认这一层，不用中文字符串做 join。
+- **C 展示层（英文派生）**：报告正文、表头、附录数据字典、示例的英文名称/译文；由 B 层映射或翻译生成，不写回 A 层、不作为证据；引用中文原句时附英文译文并注明原文存于仓库。
+- 实施：当前 v0.1 不重写；按需建 `target_glossary` / `method_glossary` / `stage_glossary`（带版本与 SHA）；若进入 schema v2.1 仅新增代码列（target_code/method_code/growth_stage_code/region_code 等）。详见 `corpus/LANGUAGE_POLICY.md`（草案）。

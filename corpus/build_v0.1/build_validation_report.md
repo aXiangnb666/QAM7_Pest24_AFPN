@@ -1,8 +1,8 @@
 # Corpus v0.1 建库校验报告
 
-- 构建时间：2026-12-20T18:09:28+08:00
+- 构建时间：2026-12-22T14:16:41+08:00
 - Schema：v2（`schema_v2.sql`，sha256 `e773ecca22a42d70e66bcda3721d75cd2c64b81fca92bec6a557fdc3152b0142`）
-- SQLite：`qam7_corpus.sqlite`（sha256 `4ae066284eea8c58636dcafd506b15e08cda409b0fef3e57f39dd9306197a151`，3010560 B）
+- SQLite：`qam7_corpus.sqlite`（sha256 `97bf547e609f512632ada195211a443e6298456984b6712d38a6446df256d1f6`，3010560 B）
 - 校验：`integrity_check=ok`，`foreign_key_check=ok`，v1→v2 迁移测试 `ok`
 
 ## 记录数量
@@ -20,18 +20,18 @@
 
 | phi_status | 行数 |
 |---|---:|
-| ok | 2542 |
-| ambiguous | 64 |
+| ok | 2556 |
+| ambiguous | 58 |
 | range | 2 |
-| not_mentioned | 185 |
+| not_mentioned | 177 |
 | parse_failed | 1 |
 
 | max_uses_status | 行数 |
 |---|---:|
-| ok | 2404 |
-| ambiguous | 41 |
+| ok | 2407 |
+| ambiguous | 37 |
 | range | 9 |
-| not_mentioned | 287 |
+| not_mentioned | 288 |
 | parse_failed | 53 |
 
 ## 两层靶标映射检查
@@ -55,7 +55,7 @@
 | S1_NYT4298_2023 | original | B | `64da040fe0a6df03…` |
 | S2_JiangsuPP_2024_trend | repost | C | `210b50d012e66da2…` |
 | S2_Jiangyin_2024_11 | original | A | `c4961c879ee957c7…` |
-| S3_ICAMA_registry | original | A | `3d35fa6a7c7bd030…` |
+| S3_ICAMA_registry | original | A | `9d029a21c3542b51…` |
 | S4_NATESC_2025_rice | compilation | A | `7ed61242c6da5b2f…` |
 
 ## 待决与限制
