@@ -244,3 +244,22 @@
 1. **S2 来源等级裁定通过（收口）**：江苏 2024 趋势维持 `repost / C`（原件未取得；C1/C2 27/32 长段落一致只支持内容一致性，不改变来源等级）；江阴第 11 期维持 `original / A`、`region=Jiangyin`；连云港市级版本仅传播链旁证。S2 阈值候选 0。
 2. **T11 继续关闭**：外部材料口径不一致（10% / 10–15% / 10–20%；信阳同文预警与防治指标不同），无法推出 S1「达10%～15%」触发语义；保留叶龄 4～5 叶、区间 10–15%、不生成比较符、`threshold_usable=0`、不进 Pest24 24 类试点。
 3. **T10 状态调整**：`external_evidence_found / pending_human_adjudication`（见 `corpus/audit/threshold_semantics/T10_adjudication_packet.md`、`T10_adjudication_status.csv`；`S1_threshold_semantic_audit.{md,csv}` 已同步更新）。原文事实仍 `unit_raw=头、unit=NULL、unit_status=unconfirmed`；外部旁证强指向候选单位 `头/亩`（非头/百丛，非 S1 直接释义）。DB 未改、`threshold_usable=0`；若人工接受，先在审计记录增加候选标准化单位并保留原文与证据来源，不自动改库/不自动激活；激活仍需 `review_status=approved` 及单独评估。
+
+## D21. T10 人工裁定 A（2026-12-22，只读）
+
+**裁定（王文杰）**：A——接受外部旁证，将 `头/亩` 纳入 T10 的候选标准化单位。严格边界：仅作为有外部证据支持的**推定单位**（审计层 `external_evidence_inferred`），不认定为 S1 原文明确记载的单位。
+
+| 字段 | 裁定/状态 |
+|---|---|
+| `unit_raw` | `头`，不变 |
+| `unit`（DB） | 暂不写入数据库；审计记录候选值 `头/亩`（`candidate_unit`），`candidate_unit_status=external_evidence_inferred` |
+| `unit_status`（DB） | 保持 `unconfirmed`；审计层标外部证据推定，不冒充 `explicit` |
+| `comparator` | `>`，维持已确认结果 |
+| `review_status` | 保持 `needs_review` |
+| `threshold_usable` | `0` |
+
+**采纳理由**：① 湖南《水稻病虫害绿色防控技术规程》平行句式与 S1 最接近且明确「穗期亩平」；② 其他官方/植保技术材料同向旁证；③ 无证据支持「每百丛」，不能继承前句单位。
+**三个限制**：① 不修改 SQLite、不改现有字段；② 不因单位候选得到支持就批准 T10 或激活阈值；③ 将来若入库，先设计能区分 `explicit` 与 `external_evidence_inferred` 的状态表达，并单独审核来源适用性。
+**最终审计结论**：外部证据支持将「头/亩」作为候选标准化单位，但 S1 原文未明确记载该单位，故保留原始单位「头」，候选单位仅用于审计记录，不据此激活阈值。
+
+记录文件更新：`T10_adjudication_packet.md`、`T10_adjudication_status.csv`、`S1_threshold_semantic_audit.{md,csv}`、`T10_T11_external_evidence_search.md` 第5节。DB 未改（SHA256 `97bf547e…`），阈值仍全 `usable=0`；T11 维持关闭。

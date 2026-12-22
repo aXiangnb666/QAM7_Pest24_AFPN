@@ -1,2 +1,2 @@
-﻿threshold_id,candidate_id,pest,stage,value,comparator_raw,comparator_normalized,unit_raw,unit_db,unit_status_db,candidate_unit,external_evidence_level,status,threshold_usable_db,review_status_db,decision,reviewer,review_date
-10,S1-T10,稻纵卷叶螟,穗期,10000,过,>,头,,unconfirmed,头/亩,external_corroboration_not_S1_interpretation,external_evidence_found_pending_human_adjudication,0,needs_review,,,
+﻿threshold_id,candidate_id,pest,stage,value,comparator_raw,comparator_normalized,unit_raw,unit_db,unit_status_db,candidate_unit,external_evidence_level,status,threshold_usable_db,review_status_db,decision,reviewer,review_date,candidate_unit_status
+10,S1-T10,稻纵卷叶螟,穗期,10000,过,>,头,,unconfirmed,头/亩,external_corroboration_not_S1_interpretation,human_adjudicated_A_candidate_unit_recorded_not_activated,0,needs_review,A：接受外部旁证，将头/亩纳入候选标准化单位（仅审计记录；不认定为S1原文明确单位）,王文杰,2026-12-22,external_evidence_inferred

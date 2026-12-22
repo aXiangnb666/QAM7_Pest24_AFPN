@@ -46,3 +46,9 @@
 - 两项目标的外部检索均未找到**直接解释 NY/T 4298—2023 原文**的官方释义/编制说明；T10 得到强外部旁证（亩平/亩/667 m²），T11 得到相互不一致的外部操作口径。
 - 依规则不自动改库、不激活：DB 仍为 `threshold_usable=0`、T10 `unit=NULL`、T11 区间保留。外部证据仅供人工评审决定是否重开对应阈值记录；如无人工批准，维持不可用。
 - 未改动 qam7_corpus.sqlite；检索页未写入 sources 表，仅本记录与 URL 供复核。
+
+
+## 5. 人工裁定结果（2026-12-22）
+
+- **T10：裁定 A**——接受外部旁证将 `头/亩` 纳入候选标准化单位；仅作为 `external_evidence_inferred` 推定单位记录于审计层，不认定 S1 原文明确记载。`unit_raw=头`、DB `unit` 不写入、`unit_status=unconfirmed`、`comparator=>`、`review_status=needs_review`、`threshold_usable=0` 全部不变。详见 `T10_adjudication_packet.md`。
+- **T11：维持关闭**（外部口径不一致，无直接释义；不作改动）。

@@ -1,6 +1,6 @@
 # T10 人工裁定包（S1-T10，2026-12-22）
 
-- 当前状态：**`external_evidence_found / pending_human_adjudication`**
+- 当前状态：**`human_adjudicated_A_candidate_unit_recorded_not_activated`**（2026-12-22 王文杰裁定 A）
 - 对象：S1-T10 / thresholds.threshold_id=10（稻纵卷叶螟，穗期，数值 10000）
 - 数据库：**未修改**（`qam7_corpus.sqlite` SHA256 `97bf547e…`；该行 `unit_raw=头`、`unit=NULL`、`unit_status=unconfirmed`、`comparator_normalized=>`、`review_status=needs_review`、`threshold_usable=0`）
 - 依据文件：`S1_threshold_semantic_audit.{md,csv}`、`T10_T11_external_evidence_search.md`
@@ -57,7 +57,11 @@
 | 指标口径明确（幼虫量，非束尖）、适用条件 | 穗期/稻纵卷叶螟明确；S1 为资料性附录且目标“防治指标”未写“防治”动作词，仍需审核确认 |
 | 不与 S4 背景阈值混用 | S4 阈值仍只作背景；不因 T10 修订而启用 S4 |
 
-## 5. 待填裁定
+## 5. 人工裁定（已完成，2026-12-22）
 
-人工裁定（A 接受 / B 不接受 / C 暂缓）：____________
-签字：____________　日期：____________
+- 裁定：**A——接受外部旁证，将 `头/亩` 纳入 T10 的候选标准化单位**。边界：这是有外部证据支持的**推定单位**，不认定为 S1 原文明确记载的单位。
+- 记录：`unit_raw=头` 不变；`unit` 暂不写入数据库，审计记录候选值 `头/亩`（`candidate_unit_status=external_evidence_inferred`）；`unit_status` 审计层标外部证据推定、不冒充 `explicit`；`comparator=>` 维持；`review_status=needs_review`；`threshold_usable=0`。
+- 采纳理由：① 湖南《水稻病虫害绿色防控技术规程》平行句式最接近且明确「穗期亩平」；② 其他官方/植保技术材料同向旁证；③ 无证据支持「每百丛」。
+- 三个限制：不修改 SQLite / 不改现有字段；不因单位候选得到支持就批准 T10 或激活阈值；将来若入库，先设计能区分 `explicit` 与 `external_evidence_inferred` 的状态表达并单独审核来源适用性。
+- 最终审计结论：**外部证据支持将「头/亩」作为候选标准化单位，但 S1 原文未明确记载该单位，故保留原始单位「头」，候选单位仅用于审计记录，不据此激活阈值。**
+- 签字：王文杰　日期：2026-12-22
