@@ -61,3 +61,4 @@
 - T10/T11：外部检索未找到对 NY/T 4298 的直接释义；T10 多篇官方/植保文件以「亩平/亩/每667m²」表述同一指标（强旁证，但非 S1 自身定义）；T11 外部口径不一致（10–15% 区间 vs 达10%触发 vs 10–20%）。见 `audit/threshold_semantics/T10_T11_external_evidence_search.md`。DB 未改，12 条阈值仍全部 `threshold_usable=0`；人工裁定前不激活。
 - T10 状态更新（2026-12-22）：`external_evidence_found / pending_human_adjudication`（见 `audit/threshold_semantics/T10_adjudication_packet.md`）；S2 来源等级裁定通过并收口；T11 继续关闭。DB 未改。
 - T10 人工裁定（2026-12-22）：**A**——接受外部旁证，将 `头/亩` 纳入候选标准化单位（仅审计记录，`external_evidence_inferred`）；DB `unit` 不写入、`unit_raw=头`、`unit_status=unconfirmed`、`comparator=>`、`review_status=needs_review`、`threshold_usable=0`。不据此激活阈值；未改 SQLite。
+- 阶段 B 收口（2026-12-23）：T10 激活条件评估完成，结论为**不满足激活条件**（见 `audit/threshold_semantics/T10_activation_assessment.md`）；Schema v2.1 状态表达仅出草案（`schema_v2.1_status_proposal.md`，未实施）；阶段 C 决策闸门见 `STAGE_B_CLOSURE.md`（P1/P2/P3 待裁定）。DB 未改（sha `97bf547e…`），12 条阈值仍全部 `usable=0`。

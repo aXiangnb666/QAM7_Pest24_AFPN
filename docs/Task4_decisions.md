@@ -263,3 +263,9 @@
 **最终审计结论**：外部证据支持将「头/亩」作为候选标准化单位，但 S1 原文未明确记载该单位，故保留原始单位「头」，候选单位仅用于审计记录，不据此激活阈值。
 
 记录文件更新：`T10_adjudication_packet.md`、`T10_adjudication_status.csv`、`S1_threshold_semantic_audit.{md,csv}`、`T10_T11_external_evidence_search.md` 第5节。DB 未改（SHA256 `97bf547e…`），阈值仍全 `usable=0`；T11 维持关闭。
+
+## D22. 阶段 B 收口与 T10 激活条件评估（2026-12-23，只读）
+
+1. **T10 激活条件评估**（`corpus/audit/threshold_semantics/T10_activation_assessment.md`）：按 D21 裁定 A 逐项核验后，**T10 不满足激活条件**。已满足：原文比较符「过」→ `>`、数值 10000、稻纵卷叶螟 exact、crop=rice、穗期映射 exact、引文与 quote_sha256 可回溯。未满足：① 单位候选 `头/亩` 仅为审计层 `external_evidence_inferred`，DB `unit=NULL/unit_status=unconfirmed`；② `survey_method=unconfirmed`（S1 无取样计数规程）；③ `metric='larvae_count_unit_unconfirmed'` 待受控代码；④ `review_status=needs_review` 且 S1 附录 B 资料性来源适用性未单独批准；⑤ `schema_v2.sql` 硬约束要求 `unit_status='explicit'`，按 D21 不得冒充，故现行 schema 下不可能合法激活；⑥ 机器层代码未迁移；⑦ `CG_1_RiceLeafRoller` 含 T09（束尖/百丛）与 T10（幼虫/亩），检索须绑定 `threshold_id`。
+2. **Schema v2.1 状态表达草案**（`corpus/schema_v2.1_status_proposal.md`，仅提案未实施）：保持 `unit_status='explicit'` 的原义不变，新增 `unit_evidence_type ∈ {source_text, external_corroboration, rule_inference}`、`unit_evidence_source_id`、`unit_evidence_sha256`、`unit_evidence_quote`、`unit_evidence_review_status` 与签字列；激活 CHECK 仅在「原文 explicit + source_text」或「外部旁证 inferred + 完整证据链 + 单独 approved」下允许 `unit` 非空。是否进入 Schema v2.1 待用户决定。
+3. **阶段 C 决策闸门**（`corpus/STAGE_B_CLOSURE.md`）：当前 `threshold_usable=1` 行数 = 0，案例设计前须用户裁定三选一：P1 保持 D9、50 案例全部为拒答/安全闸门案例（无正向推荐）；P2 重开 D9、另立 S4 pilot 阈值子集（需独立审核与角色标记）；P3 继续外部取证。裁定前不生成 50 案例、不冻结 cases_v1、不启动三智能体、不改 DB。
