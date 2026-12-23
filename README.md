@@ -4,9 +4,13 @@ Final-year project (QHM6706). The system has two halves: (1) **very-small-object
 detection** on the public **Pest24** dataset, and (2) a **Retriever-Editor-Validator**
 multi-agent workflow that turns detections into grounded, checkable recommendations.
 
-This repository currently holds the detection half: a YOLOv8s baseline, a controlled
-ablation over single-point neck/head/loss changes, and the result that survives them —
-an extra stride-4 **P2 detection head** combined with **input upscaling**.
+**Current status (2026-12-23):** the detection half is complete and frozen — a YOLOv8s
+baseline, a controlled ablation over single-point neck/head/loss changes, and the result
+that survives them: an extra stride-4 **P2 detection head** combined with **input
+upscaling**. The second half has completed **Stage A (offline local-LLM decision)** and
+**Stage B (corpus + threshold semantic audit)**; Stage C (case set and multi-agent
+evaluation) is paused pending the P1/P2/P3 decision recorded in
+`corpus/STAGE_B_CLOSURE.md`.
 
 ## Problem
 
@@ -157,7 +161,16 @@ results/annotation_overlay_check/ 28-image sampled overlay review (sheets + samp
 docs/P2_experiment_log.md        full detection-side experiment log
 docs/Early-term_报告草稿.md       early-term report draft (Chinese)
 docs/Task4_plan.md               Task 4 (Retriever-Editor-Validator) architecture and corpus plan
-corpus/schema.sql                corpus schema: thresholds, products, resistance, passages, sources
+docs/Task4_decisions.md          D1–D21 decisions: offline local LLM, threshold semantics, schema rules
+docs/QHM6706-Supervision_log_Wang_Wenjie.docx  supervision log
+corpus/schema.sql                initial corpus schema: thresholds, products, resistance, passages, sources
+corpus/schema_v2.sql, schema_v2.patch, migrate_v1_to_v2.sql  schema v2 and migration
+corpus/schema_v2.1_status_proposal.md  status-expression proposal (not implemented)
+corpus/ACCEPTANCE_v0.1.md        corpus acceptance criteria
+corpus/LANGUAGE_POLICY.md        evidence-language policy
+corpus/STAGE_B_CLOSURE.md        Stage B closure + Stage C decision gate (P1/P2/P3)
+corpus/audit/                    threshold semantic audit, S2 provenance, second-read adjudication, sign-off
+corpus/build_history/, corpus/build_v0.1/  build manifests, logs, validation reports
 corpus/s3_icama/                 pilot ICAMA registration tables (2,794 single-active rice products) + QC report
 src/rag/llm_client.py            OpenAI-compatible LLM client (local server or API), logging + cache
 src/rag/corpus_build/            ICAMA crawl, label PHI/max-use extraction, table rebuild scripts
